@@ -1,0 +1,22 @@
+// Chặn mọi đường dẫn (trang + data.json) bằng HTTP Basic Auth.
+// Tên đăng nhập / mật khẩu đặt trong biến môi trường của project Vercel: DASH_USER, DASH_PASS.
+import { next } from '@vercel/edge';
+
+export const config = { matcher: '/(.*)' };
+
+export default function middleware(request) {
+  const user = process.env.DASH_USER;
+  const pass = process.env.DASH_PASS;
+  if (!user || !pass) return new Response('Chưa cấu hình mật khẩu (DASH_USER, DASH_PASS).', { status: 503 });
+  const auth = request.headers.get('authorization') || '';
+  if (auth.startsWith('Basic ')) {
+    try {
+      const [u, ...rest] = atob(auth.slice(6)).split(':');
+      if (u === user && rest.join(':') === pass) return next();
+    } catch (e) { /* sai định dạng: hỏi lại */ }
+  }
+  return new Response('Cần đăng nhập để xem dashboard.', {
+    status: 401,
+    headers: { 'WWW-Authenticate': 'Basic realm="Dashboard doanh thu", charset="UTF-8"' }
+  });
+}

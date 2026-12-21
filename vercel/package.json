@@ -1,0 +1,8 @@
+{
+  "name": "dashboard-doanh-thu-dvs",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@vercel/edge": "1.2.1"
+  }
+}

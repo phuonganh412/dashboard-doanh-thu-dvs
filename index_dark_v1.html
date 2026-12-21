@@ -1,0 +1,1327 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+/* NOC-style revenue wall for a 16:9 TV. Grid: top bar · 4 KPI tiles · [rotating stage | fixed KPI-progress rail] · ticker.
+   One committed dark look (telecom navy, VNPT blue signal accents); it does not follow the viewer theme on purpose so the TV always reads the same. */
+#dash-root { --dash-gutter: 0 }
+.tv {
+  --bg: #060b16; --bg-2: #0a1324; --panel: #0d1729; --panel-2: #111e35; --line: rgba(140,170,230,.12); --line-2: rgba(140,170,230,.07);
+  --ink: #e8eef8; --ink-2: #a3b1c8; --ink-3: #6b7a93;
+  --blue: #2f7df6; --blue-2: #1d5fd1; --sky: #27c2f0; --violet: #8b8ff8; --amber: #f2b33d; --ok: #3ad29f; --ok-bg: rgba(58,210,159,.12);
+  --bad: #ff6b6b; --bad-bg: rgba(255,107,107,.12); --glow: rgba(47,125,246,.35);
+  --f: var(--font-anthropic-sans), "Segoe UI", Roboto, Arial, sans-serif;
+  --r: .75em;
+  color-scheme: dark; font-family: var(--f); color: var(--ink); font-size: clamp(12px, .8vw, 30px);
+  background:
+    radial-gradient(70em 40em at 100% -20%, rgba(39,194,240,.10), transparent 60%),
+    radial-gradient(60em 40em at -10% 120%, rgba(47,125,246,.14), transparent 60%),
+    var(--bg);
+  min-height: 100vh; box-sizing: border-box; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: .9em;
+  padding-block: 0; padding-left: max(1.4em, env(safe-area-inset-left, 0px)); padding-right: max(1.4em, env(safe-area-inset-right, 0px));
+}
+.tv:fullscreen { height: 100vh; }
+.tv [hidden] { display: none !important }
+.tv *, .tv *::before, .tv *::after { box-sizing: border-box }
+.tv .num, .tv .big, .tv .mid, .tv table, .tv .stat b, .tv-clock, .kc b, .kc em { font-variant-numeric: tabular-nums }
+.tv-grid-bg { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size: 3.2em 3.2em; mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%) }
+
+/* ---------- top bar ---------- */
+.topbar { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.4em;
+  margin-left: calc(-1 * max(1.4em, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(1.4em, env(safe-area-inset-right, 0px)));
+  padding-block: .8em; padding-left: max(1.4em, env(safe-area-inset-left, 0px)); padding-right: max(1.4em, env(safe-area-inset-right, 0px));
+  background: linear-gradient(180deg, rgba(13,23,41,.95), rgba(13,23,41,.6)); border-bottom: 1px solid var(--line) }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue) 20%, var(--sky) 50%, var(--blue) 80%, transparent); opacity: .7 }
+.brand { display: flex; align-items: center; gap: .9em; min-width: 0 }
+.brand svg { width: 2.6em; height: 2.6em; flex: none }
+.brand .eyebrow { display: block; font-size: .72em; font-weight: 700; letter-spacing: .18em; color: var(--sky); text-transform: uppercase }
+.brand h1 { margin: .1em 0 0; font-size: 1.45em; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; color: var(--ink); white-space: nowrap }
+.mid-top { display: flex; align-items: center; gap: .8em; justify-content: center; flex-wrap: wrap; min-width: 0 }
+.pill { display: inline-flex; align-items: center; gap: .5em; border: 1px solid var(--line); background: rgba(255,255,255,.03);
+  border-radius: 999px; padding: .35em .9em; font-size: .88em; color: var(--ink-2); white-space: nowrap }
+.pill b { color: var(--ink); font-weight: 700 }
+.win { border-color: rgba(58,210,159,.45); background: linear-gradient(90deg, rgba(58,210,159,.16), rgba(58,210,159,.04)); color: #bff3df }
+.win svg { width: 1.3em; height: 1.3em }
+.win b { color: #fff }
+.right-top { display: flex; align-items: center; gap: 1.1em }
+.tv-live { display: inline-flex; align-items: center; gap: .45em; font-size: .72em; font-weight: 700; letter-spacing: .16em; color: var(--ok) }
+.tv-live i { width: .6em; height: .6em; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(58,210,159,.6) }
+.tv-clock { text-align: right; padding-left: 1.1em; border-left: 1px solid var(--line) }
+.tv-clock .t { font-size: 1.75em; font-weight: 700; line-height: 1; letter-spacing: .02em }
+.tv-clock .d { font-size: .78em; color: var(--ink-3); margin-top: .25em; text-transform: capitalize }
+.tv-btn { font: inherit; font-size: .8em; font-weight: 600; color: var(--ink-2); background: transparent; border: 1px solid var(--line);
+  border-radius: .5em; padding: .45em .8em; cursor: pointer }
+.tv-btn:hover { color: var(--ink); border-color: rgba(140,170,230,.3) }
+.tv-btn.on { color: var(--amber); border-color: var(--amber) }
+.tv-btn:focus-visible, .tv-dot:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px }
+.tv-sample { background: repeating-linear-gradient(135deg, rgba(242,179,61,.14) 0 .9em, rgba(242,179,61,.06) .9em 1.8em); border: 1px solid rgba(242,179,61,.5);
+  color: #f7d58c; border-radius: .5em; padding: .4em 1em; font-weight: 600; font-size: .85em }
+
+/* ---------- KPI tiles ---------- */
+.kpis { display: grid; grid-template-columns: 1.2fr 1.35fr 1fr 1fr; gap: .9em }
+.tile { position: relative; min-width: 0; border-radius: var(--r); padding: 1em 1.2em 1.05em; background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line); overflow: hidden }
+.tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent, var(--blue)) }
+.tile.hero { background: radial-gradient(40em 18em at 100% 0%, rgba(47,125,246,.28), transparent 60%), linear-gradient(180deg, #10264a, #0c1a33);
+  border-color: rgba(47,125,246,.4); box-shadow: 0 0 2.4em -1em var(--glow) }
+.tile.vg { --accent: var(--blue) } .tile.bh { --accent: var(--sky) } .tile.plan { --accent: var(--amber) }
+.tile h2 { margin: 0 0 .5em; font-size: .74em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3) }
+.tile.hero h2 { color: #9cc2ff }
+.big { font-size: 2.55em; font-weight: 700; line-height: 1; letter-spacing: -.02em; white-space: nowrap }
+.big small, .mid small { font-size: .42em; font-weight: 600; color: var(--ink-3); margin-left: .25em; letter-spacing: 0 }
+.mid { font-size: 1.85em; font-weight: 700; line-height: 1.05; letter-spacing: -.015em; white-space: nowrap }
+.rows { display: grid; gap: .38em; margin-top: .75em; font-size: .9em }
+.rows div { display: flex; justify-content: space-between; align-items: baseline; gap: .8em; color: var(--ink-2) }
+.rows div b { color: var(--ink); font-weight: 700; white-space: nowrap }
+.delta { font-weight: 700; white-space: nowrap; border-radius: .35em; padding: .05em .45em; font-size: .95em }
+.delta.up { color: var(--ok); background: var(--ok-bg) } .delta.down { color: var(--bad); background: var(--bad-bg) } .delta.flat { color: var(--ink-2) }
+.spark { height: 3.2em; margin-top: .55em }
+.spark svg { width: 100%; height: 100%; display: block; overflow: visible }
+.hero-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; margin-top: .6em }
+.hero-rows div { display: grid; gap: .2em; font-size: .78em; color: #9cb3d6 }
+.hero-rows .delta { justify-self: start }
+.plan-grid { display: grid; grid-template-columns: auto 1fr; gap: 1.1em; align-items: center }
+.ring { width: 6.6em; height: 6.6em }
+.ring svg { width: 100%; height: 100%; display: block }
+.split { display: flex; height: .45em; border-radius: 999px; overflow: hidden; background: var(--line); margin-top: .7em }
+.split i { display: block; height: 100% }
+.split-lg { display: flex; justify-content: space-between; gap: .6em; font-size: .78em; color: var(--ink-3); margin-top: .35em }
+.split-lg b { color: var(--ink-2); font-weight: 600 }
+
+/* ---------- main ---------- */
+.main { flex: 1; display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr); gap: .9em; min-height: 0 }
+.panel { min-width: 0; min-height: 0; border-radius: var(--r); padding: 1em 1.2em; background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line); display: flex; flex-direction: column; gap: .65em }
+.ph { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; flex-wrap: wrap }
+.panel h3 { margin: 0; font-size: 1.05em; font-weight: 700; color: var(--ink); letter-spacing: -.005em }
+.panel .sub { margin: 0; color: var(--ink-3); font-size: .82em }
+.stage-wrap { display: flex; flex-direction: column; min-height: 0; border-radius: var(--r); border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(17,30,53,.7), rgba(13,23,41,.7)); overflow: hidden }
+.tv-tabs { display: flex; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); padding-inline: .6em }
+.tv-dot { position: relative; font: inherit; font-size: .9em; font-weight: 600; color: var(--ink-3); background: none; border: 0; padding: .8em 1.1em; cursor: pointer }
+.tv-dot:hover { color: var(--ink-2) }
+.tv-dot.on { color: var(--ink) }
+.tv-dot .bar { position: absolute; left: .6em; right: .6em; bottom: -1px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; opacity: 0 }
+.tv-dot.on .bar { opacity: 1 }
+.tv-dot .bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(90deg, var(--blue), var(--sky)) }
+.tv-dot.on.run .bar::after { width: 0; animation: tvbar var(--rot, 20s) linear forwards }
+@keyframes tvbar { to { width: 100% } }
+.tv-pause { margin: auto 0 auto auto }
+.tv-stage { position: relative; flex: 1; min-height: 28em }
+.slide { position: absolute; inset: 0; padding: 1em 1.1em; display: grid; gap: 1em; opacity: 0; pointer-events: none }
+.slide.on { opacity: 1; pointer-events: auto }
+.slide > .panel { background: none; border: 0; padding: 0 }
+.s-month { grid-template-columns: 1.65fr 1fr }
+.s-trend { grid-template-columns: 2.1fr 1fr }
+.s-vg { grid-template-columns: .95fr 1.65fr }
+.s-bh { grid-template-columns: 1.7fr 1fr }
+.s-kh { grid-template-columns: 1.55fr 1fr }
+.kspark { height: 5.5em; position: relative }
+.kspark svg { width: 100%; height: 100%; display: block; overflow: visible }
+.tiers { display: grid; gap: .9em }
+.tier h4 { margin: 0 0 .4em; font-size: .72em; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3) }
+.tier .tb { display: flex; height: .9em; border-radius: 999px; overflow: hidden; background: var(--line) }
+.tier .tb i { display: block; height: 100% }
+.tier .tl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4em; margin-top: .45em }
+.tier .tl div { display: grid; gap: .1em; font-size: .78em; color: var(--ink-3); min-width: 0 }
+.tier .tl div::before { content: ""; width: .7em; height: .25em; border-radius: 2px; background: var(--c) }
+.tier .tl b { color: var(--ink); font-size: 1.15em; font-weight: 700 }
+.side { display: flex; flex-direction: column; gap: .9em; min-height: 0 }
+.side .panel { flex: 1 }
+
+/* KPI rail */
+.kc { display: grid; gap: .5em; padding: .85em 0; border-top: 1px solid var(--line-2) }
+.kc:first-of-type { border-top: 0; padding-top: .2em }
+.kc .hd { display: flex; justify-content: space-between; align-items: baseline; gap: .8em }
+.kc .nm { font-weight: 700; font-size: 1em; color: var(--ink) }
+.kc .nm small { display: block; font-size: .72em; color: var(--ink-3); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-top: .15em }
+.kc .pc { font-size: 1.9em; font-weight: 700; letter-spacing: -.02em; line-height: 1 }
+.kc .pc.ok { color: var(--ok) } .kc .pc.warn { color: var(--amber) } .kc .pc.na { color: var(--ink-3); font-size: 1.1em }
+.kbar { position: relative; height: .7em; border-radius: 999px; background: var(--line); overflow: visible }
+.kbar i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--blue-2), var(--blue), var(--sky)); max-width: 100% }
+.kbar i.done { background: linear-gradient(90deg, #1fa77a, var(--ok)); box-shadow: 0 0 1em -.2em rgba(58,210,159,.6) }
+.kbar u { position: absolute; top: -.35em; bottom: -.35em; width: 2px; background: var(--amber); border-radius: 2px; text-decoration: none }
+.kc .kv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4em }
+.kc .kv div { display: grid; gap: .15em; min-width: 0 }
+.kc .kv span { font-size: .7em; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; font-weight: 600 }
+.kc .kv b { font-size: .95em; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.kc .kv b.gap { color: #ffa3a3 } .kc .kv b.okv { color: var(--ok) }
+.kc.tong { background: rgba(47,125,246,.06); border-radius: .5em; padding-inline: .7em; margin-inline: -.7em; border-top: 0; margin-top: .3em }
+.tv-take { margin: 0; font-size: .95em; line-height: 1.5; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: .8em }
+.tv-take b { color: var(--ink) } .tv-take .up { color: var(--ok) } .tv-take .down { color: var(--bad) }
+
+/* charts, tables */
+.chart { position: relative; flex: 1; min-height: 16em }
+.chart svg { display: block; width: 100%; height: 100% }
+.chart text { fill: var(--ink-3); font-family: var(--f); font-size: .82em }
+.chart .axis path, .chart .axis line { stroke: var(--line) }
+.chart .grid line { stroke: var(--line-2) }
+.chart .grid path { display: none }
+.legend { display: flex; gap: 1.2em; flex-wrap: wrap; color: var(--ink-3); font-size: .82em }
+.legend span::before { content: ""; display: inline-block; width: .7em; height: .7em; border-radius: .2em; margin-right: .45em; vertical-align: -.02em; background: var(--c) }
+.tip { position: absolute; pointer-events: none; background: #0b1426; border: 1px solid rgba(140,170,230,.25); border-radius: .5em; padding: .55em .8em;
+  font-size: .86em; color: var(--ink-2); white-space: nowrap; box-shadow: 0 .8em 2em rgba(0,0,0,.55); z-index: 5 }
+.tip b { display: block; margin-bottom: .25em; color: var(--ink) }
+.tbl-wrap { overflow-x: auto }
+.tv table { width: 100%; border-collapse: collapse; font-size: .92em }
+.tv th { text-align: right; color: var(--ink-3); font-weight: 700; font-size: .78em; text-transform: uppercase; letter-spacing: .08em;
+  padding: .55em .55em; border-bottom: 1px solid var(--line); white-space: nowrap }
+.tv th:first-child, .tv td:first-child { text-align: left }
+.tv td { text-align: right; padding: .6em .55em; border-bottom: 1px solid var(--line-2); white-space: nowrap; color: var(--ink) }
+.tv tbody tr:first-child td { color: #fff; font-weight: 600 }
+.chip { font-size: .82em; font-weight: 700; border-radius: 999px; padding: .2em .7em; white-space: nowrap }
+.chip.ok { color: var(--ok); background: var(--ok-bg) } .chip.run { color: #9cc2ff; background: rgba(47,125,246,.15) }
+.chip.no { color: var(--bad); background: var(--bad-bg) } .chip.na { color: var(--ink-3); background: var(--line-2) }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6em }
+.stat { border-radius: .55em; padding: .7em .85em; background: rgba(255,255,255,.025); border: 1px solid var(--line-2); min-width: 0 }
+.stat span { display: block; color: var(--ink-3); font-size: .72em; margin-bottom: .3em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase }
+.stat b { font-size: 1.3em; font-weight: 700; white-space: nowrap; color: var(--ink) }
+.nph { display: flex; flex-direction: column; gap: .9em; flex: 1; justify-content: center }
+.donut { position: relative; width: 100%; max-width: 15em; aspect-ratio: 1; margin: 0 auto }
+.donut svg { width: 100%; height: 100%; display: block }
+.nph-list { display: grid; gap: .5em }
+.nph-list div { display: grid; grid-template-columns: auto 1fr auto auto; gap: .6em; align-items: center; font-size: .9em }
+.nph-list i { width: .75em; height: .75em; border-radius: .2em; display: block }
+.nph-list span { color: var(--ink-2); font-weight: 600 }
+.nph-list b { color: var(--ink); text-align: right }
+.nph-list em { font-style: normal; color: var(--ink-3); min-width: 3.6em; text-align: right }
+.rank td { vertical-align: middle }
+.rank td.nm, .rank th:nth-child(2) { text-align: left }
+.rank td.nm b { display: block; color: var(--ink); font-weight: 700 }
+.rank td.nm small { color: var(--ink-3); font-size: .76em; font-weight: 700; letter-spacing: .08em }
+.rank td.rk { color: var(--ink-3); font-weight: 700; width: 1.8em }
+.rank tr.top td.rk { color: var(--sky) }
+.rank td.br { width: 34%; text-align: left }
+.rbar { height: .5em; border-radius: 999px; background: var(--line-2); overflow: hidden }
+.rbar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue-2), var(--blue)) }
+.rank tr.top .rbar i { background: linear-gradient(90deg, var(--blue), var(--sky)) }
+.rank td.v { font-weight: 700 } .rank td.mu { color: var(--ink-3) }
+.rank tbody tr:first-child td { color: inherit; font-weight: inherit }
+.funnel { display: grid; gap: .45em }
+.fstep { display: grid; grid-template-columns: 8em 1fr; align-items: center; gap: .8em }
+.fstep > span { color: var(--ink-2); font-weight: 600; font-size: .9em }
+.fbar { position: relative; height: 2.3em; border-radius: .45em; background: rgba(255,255,255,.03); border: 1px solid var(--line-2) }
+.fbar i { position: absolute; inset: 0 auto 0 0; border-radius: .45em; background: linear-gradient(90deg, rgba(39,194,240,.35), rgba(39,194,240,.12)); border-right: 2px solid var(--sky) }
+.fbar b { position: absolute; left: .8em; top: 50%; transform: translateY(-50%); font-size: 1.05em; color: var(--ink) }
+.frate { color: var(--ink-3); font-size: .82em; padding-left: 8.8em }
+.frate b { color: var(--amber) }
+.note { margin: 0; color: var(--ink-3); font-size: .78em; line-height: 1.45 }
+.note b { color: var(--ink-2) }
+
+.tv-ticker { margin-left: calc(-1 * max(1.4em, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(1.4em, env(safe-area-inset-right, 0px)));
+  border-top: 1px solid var(--line); background: rgba(6,11,22,.9); overflow: hidden; white-space: nowrap; padding-block: .6em;
+  padding-bottom: calc(.6em + env(safe-area-inset-bottom, 0px)) }
+.tv-ticker .track { display: inline-block; padding-left: 100% }
+.tv-ticker .track span { margin-right: 2.4em; padding-right: 2.4em; color: var(--ink-3); font-size: .95em; border-right: 1px solid var(--line) }
+.tv-ticker .track b { color: var(--ink) }
+@keyframes tvtick { to { transform: translateX(-100%) } }
+@keyframes tvpulse { 70% { box-shadow: 0 0 0 .6em rgba(58,210,159,0) } 100% { box-shadow: 0 0 0 0 rgba(58,210,159,0) } }
+@media (prefers-reduced-motion: no-preference) {
+  .slide { transition: opacity .7s var(--cds-ease-out, ease) }
+  .tv-live i { animation: tvpulse 2s infinite }
+  .tv-ticker .track { animation: tvtick 75s linear infinite }
+}
+.dash-skeleton { color: transparent !important }
+
+@media (max-width: 1100px) {
+  .tv { font-size: 14px; overflow: visible }
+  .topbar { grid-template-columns: 1fr; }
+  .mid-top { justify-content: flex-start }
+  .brand h1 { white-space: normal }
+  .kpis { grid-template-columns: 1fr 1fr }
+  .main { grid-template-columns: 1fr }
+  .tv-stage { min-height: 0 }
+  .slide { position: static; opacity: 1; pointer-events: auto; border-bottom: 1px solid var(--line) }
+  .tv-tabs { display: none }
+  .s-month, .s-trend, .s-vg, .s-bh, .s-kh { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: 1fr }
+  .big { font-size: 2.1em }
+  .plan-grid { grid-template-columns: 1fr }
+  .tv-clock, .tv-btn#tv-full { display: none }
+  .kc .kv { grid-template-columns: 1fr 1fr }
+}
+@media print {
+  .tv { overflow: visible; min-height: 0 }
+  .slide { position: static; opacity: 1; break-inside: avoid }
+  .tv-tabs, .tv-ticker, .tv-btn { display: none }
+}
+</style>
+
+<div class="tv" id="tv">
+  <div class="tv-grid-bg"></div>
+
+  <header class="topbar" id="dau-trang">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Biểu tượng tín hiệu viễn thông">
+        <defs><linearGradient id="tvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27c2f0"/><stop offset="1" stop-color="#2f7df6"/></linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="#0f2346" stroke="url(#tvg)" stroke-width="2"/>
+        <path d="M17 39a17 17 0 0 1 30 0" fill="none" stroke="#2f7df6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M23.5 43a9.5 9.5 0 0 1 17 0" fill="none" stroke="#27c2f0" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="32" cy="47" r="3.6" fill="#e8eef8"/>
+      </svg>
+      <div>
+        <span class="eyebrow">VNPT · Dịch vụ số</span>
+        <h1>Doanh thu Thẻ game Vigame &amp; Bảo hiểm</h1>
+      </div>
+    </div>
+    <div class="mid-top">
+      <span class="pill">Số liệu đến hết <b data-draw="num" data-source="kpi" data-field="ngay" data-row="0" data-fmt="date">—</b></span>
+      <span class="pill win" id="thanh-tich" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v3a5 5 0 0 1-10 0z" fill="#3ad29f"/><path d="M12 10v4M8 21h8M9 21l1-4h4l1 4" stroke="#3ad29f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7 4H3v1a4 4 0 0 0 4 4M17 4h4v1a4 4 0 0 1-4 4" stroke="#3ad29f" stroke-width="1.6" fill="none"/></svg>
+        Vượt KPI <b data-draw="num" data-source="thanh_tich" data-field="chuoi" data-row="0" data-fmt="int">—</b> tháng liên tiếp · tháng
+        <b data-draw="num" data-source="thanh_tich" data-field="thang_gan" data-row="0" data-fmt="month">—</b> đạt
+        <b data-draw="num" data-source="thanh_tich" data-field="pct_gan" data-row="0" data-fmt="pct">—</b>
+      </span>
+    </div>
+    <div class="right-top">
+      <span class="tv-live"><i></i>TRỰC TIẾP</span>
+      <div class="tv-clock"><div class="t" data-draw="clock">—</div><div class="d" data-draw="clockdate">—</div></div>
+      <button class="tv-btn" id="tv-full" type="button">Toàn màn hình</button>
+    </div>
+  </header>
+
+  <div class="tv-sample" id="tv-sample" hidden>DỮ LIỆU MẪU · Một phần số trên màn hình là số giả để duyệt giao diện, chưa phải doanh thu thật.</div>
+
+  <section class="kpis" id="chi-so">
+    <article class="tile hero" id="the-tong-hom-qua">
+      <h2>Tổng doanh thu hôm qua</h2>
+      <div class="big"><span class="num" data-draw="num" data-source="kpi" data-field="tong_hq" data-row="0" data-fmt="vnd0">—</span><small>₫</small></div>
+      <div class="spark" data-draw="spark" data-source="ngay30"></div>
+      <div class="hero-rows">
+        <div>Hôm trước<span class="delta" data-draw="num" data-source="kpi" data-field="pct_hom_truoc" data-row="0" data-fmt="delta">—</span></div>
+        <div>Cùng thứ tuần trước<span class="delta" data-draw="num" data-source="kpi" data-field="pct_tuan_truoc" data-row="0" data-fmt="delta">—</span></div>
+        <div>7 ngày / 7 ngày trước<span class="delta" data-draw="num" data-source="kpi" data-field="pct_tuan7" data-row="0" data-fmt="delta">—</span></div>
+      </div>
+    </article>
+
+    <article class="tile plan" id="the-luy-ke-thang">
+      <h2>Lũy kế tháng <span data-draw="num" data-source="kpi" data-field="thang" data-row="0" data-fmt="month">—</span> · KPI</h2>
+      <div class="plan-grid">
+        <div class="ring" data-draw="ring" data-source="kpi" data-field="pct_ke_hoach" data-row="0"></div>
+        <div>
+          <div class="mid"><span data-draw="num" data-source="kpi" data-field="mtd" data-row="0" data-fmt="vnd0">—</span><small>₫</small></div>
+          <div class="rows">
+            <div>KPI tháng <b data-draw="num" data-source="kpi" data-field="ke_hoach" data-row="0" data-fmt="vnd">—</b></div>
+            <div>Còn thiếu <b class="gap" data-draw="num" data-source="kpi" data-field="con_thieu" data-row="0" data-fmt="vnd">—</b></div>
+            <div>Dự báo cuối tháng <b data-draw="num" data-source="kpi" data-field="du_bao" data-row="0" data-fmt="vnd">—</b></div>
+            <div>So cùng kỳ tháng trước <span class="delta" data-draw="num" data-source="kpi" data-field="pct_mom" data-row="0" data-fmt="delta">—</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile vg" id="the-vigame">
+      <h2>Thẻ game Vigame · hôm qua</h2>
+      <div class="mid"><span data-draw="num" data-source="kpi" data-field="vg_hq" data-row="0" data-fmt="vnd0">—</span><small>₫</small></div>
+      <div class="split" data-draw="split" data-source="kpi"></div>
+      <div class="split-lg"><span>Garena <b data-draw="num" data-source="kpi" data-field="vg_dt_garena" data-row="0" data-fmt="vnd0">—</b></span><span>Imedia <b data-draw="num" data-source="kpi" data-field="vg_dt_imedia" data-row="0" data-fmt="vnd0">—</b></span></div>
+      <div class="rows">
+        <div>Đơn thành công <b data-draw="num" data-source="kpi" data-field="vg_don" data-row="0" data-fmt="int">—</b></div>
+        <div>Cùng thứ tuần trước <span class="delta" data-draw="num" data-source="kpi" data-field="vg_pct_tuan_truoc" data-row="0" data-fmt="delta">—</span></div>
+      </div>
+    </article>
+
+    <article class="tile bh" id="the-bao-hiem">
+      <h2>Bảo hiểm TNDS · tháng <span data-draw="num" data-source="kpi" data-field="bh_thang" data-row="0" data-fmt="month">—</span></h2>
+      <div class="mid"><span data-draw="num" data-source="kpi" data-field="bh_dt_thang" data-row="0" data-fmt="vnd0">—</span><small>₫</small></div>
+      <div class="rows">
+        <div>Đơn thành công <b data-draw="num" data-source="kpi" data-field="bh_gd_mtd" data-row="0" data-fmt="int">—</b></div>
+        <div>Click / SMS thành công <b data-draw="num" data-source="kpi" data-field="bh_click_mtd_rate" data-row="0" data-fmt="pct2">—</b></div>
+        <div>Đạt KPI tháng <b data-draw="num" data-source="kpi" data-field="bh_pct_kpi_thang_bh" data-row="0" data-fmt="pct">—</b></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="main" id="man-hinh">
+    <div class="stage-wrap">
+      <nav class="tv-tabs" aria-label="Màn hình">
+        <button class="tv-dot on" type="button" data-slide="0">Thành tích theo tháng<span class="bar"></span></button>
+        <button class="tv-dot" type="button" data-slide="1">Xu hướng 30 ngày<span class="bar"></span></button>
+        <button class="tv-dot" type="button" data-slide="2">Thẻ game Vigame<span class="bar"></span></button>
+        <button class="tv-dot" type="button" data-slide="3">Khách hàng Vigame<span class="bar"></span></button>
+        <button class="tv-dot" type="button" data-slide="4">Bảo hiểm<span class="bar"></span></button>
+        <button class="tv-btn tv-pause" id="tv-pause" type="button" aria-pressed="false">Tạm dừng</button>
+      </nav>
+      <div class="tv-stage">
+        <div class="slide s-month on" id="theo-thang">
+          <div class="panel">
+            <div class="ph"><h3>Doanh thu từng tháng so với KPI</h3>
+              <div class="legend"><span style="--c:#2f7df6">Đến mức KPI</span><span style="--c:#3ad29f">Phần vượt KPI</span><span style="--c:#355a93">Tháng đang chạy</span><span style="--c:#f2b33d">Mức KPI</span></div></div>
+            <div class="chart" id="bd-theo-thang" data-draw="ch_thang" data-source="thang"></div>
+          </div>
+          <div class="panel">
+            <h3>Kết quả từng tháng</h3>
+            <div class="tbl-wrap">
+              <table data-source="thang" data-row-key="thang" id="bang-thang">
+                <thead><tr><th data-field="thang">Tháng</th><th data-field="tong">Doanh thu</th><th data-field="ke_hoach">KPI</th><th data-field="pct_ke_hoach">% KPI</th><th data-field="trang_thai">Kết quả</th></tr></thead>
+                <tbody data-draw="tblthang"></tbody>
+              </table>
+            </div>
+            <p class="note">Doanh thu gồm thẻ game Vigame và bảo hiểm. Tháng 8–10: Vigame chỉ có thẻ Garena (thẻ Imedia bán từ 11/2026). Tháng đang chạy tính đến ngày có số liệu; khung chấm là dự báo cả tháng theo bình quân ngày. Chưa có cùng kỳ năm trước: Vigame chính thức từ 08/2026, bảo hiểm từ 11/2026.</p>
+          </div>
+        </div>
+
+        <div class="slide s-trend" id="xu-huong">
+          <div class="panel">
+            <div class="ph"><h3>Doanh thu từng ngày · 30 ngày gần nhất</h3>
+              <div class="legend"><span style="--c:#2f7df6">Thẻ game Vigame</span><span style="--c:#27c2f0">Bảo hiểm</span><span style="--c:#f2b33d">Trung bình 7 ngày</span></div></div>
+            <div class="chart" id="bd-30-ngay" data-draw="ch_ngay" data-source="ngay30"></div>
+          </div>
+          <div class="panel">
+            <h3>7 ngày gần nhất</h3>
+            <div class="tbl-wrap">
+              <table data-source="ngay30" data-row-key="ngay" id="bang-7-ngay">
+                <thead><tr><th data-field="ngay">Ngày</th><th data-field="vigame">Vigame</th><th data-field="bao_hiem">Bảo hiểm</th><th data-field="tong">Tổng</th></tr></thead>
+                <tbody data-draw="tbl7"></tbody>
+              </table>
+            </div>
+            <p class="note">Ngày theo giờ Việt Nam. Vigame theo ngày tạo đơn, bảo hiểm theo ngày thanh toán.</p>
+          </div>
+        </div>
+
+        <div class="slide s-vg" id="vigame">
+          <div class="panel">
+            <h3>Thị phần nhà phát hành · lũy kế tháng</h3>
+            <div class="nph">
+              <div class="donut" id="bd-nha-phat-hanh" data-draw="ch_nph" data-source="nph"></div>
+              <div class="nph-list" data-draw="nphlist" data-source="nph"></div>
+            </div>
+            <div class="stats">
+              <div class="stat"><span>Đơn thành công hôm qua</span><b data-draw="num" data-source="kpi" data-field="vg_don" data-row="0" data-fmt="int">—</b></div>
+              <div class="stat"><span>Tỷ lệ thành công</span><b data-draw="num" data-source="kpi" data-field="vg_ty_le_tc" data-row="0" data-fmt="pct">—</b></div>
+              <div class="stat"><span>Giá trị đơn trung bình</span><b data-draw="num" data-source="kpi" data-field="vg_aov" data-row="0" data-fmt="vnd">—</b></div>
+              <div class="stat"><span>Lũy kế tháng</span><b data-draw="num" data-source="kpi" data-field="vg_mtd" data-row="0" data-fmt="vnd">—</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ph"><h3>Doanh thu theo mệnh giá thẻ</h3><p class="sub">Xếp theo lũy kế tháng</p></div>
+            <div class="tbl-wrap">
+              <table class="rank" data-source="the" data-row-key="loai_the" id="bang-loai-the">
+                <thead><tr><th>#</th><th data-field="loai_the">Loại thẻ</th><th style="text-align:left">Lũy kế tháng</th><th data-field="dt_thang">Doanh thu</th><th data-field="ty_trong">Tỷ trọng</th><th data-field="dt_ngay">Hôm qua</th></tr></thead>
+                <tbody data-draw="tblthe"></tbody>
+              </table>
+            </div>
+            <p class="note">Doanh thu Vigame = tiền của đơn thành công (Garena: GARENA_SUCCESS; thẻ Imedia VNG, VTC…: IMEDIA_SUCCESS), mỗi giao dịch tính một lần.</p>
+          </div>
+        </div>
+
+        <div class="slide s-kh" id="khach-hang">
+          <div class="panel">
+            <div class="ph"><h3>Doanh thu thẻ Garena theo tháng · khách mới và khách quay lại</h3>
+              <div class="legend"><span style="--c:#2f7df6">Khách quay lại</span><span style="--c:#7fb0ff">Khách mới</span><span style="--c:#4c6a9c">Không định danh</span></div></div>
+            <div class="chart" id="bd-khach-thang" data-draw="ch_khach" data-source="khach_thang"></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><h3>Tệp khách đến <span data-draw="num" data-source="tep_khach" data-field="dt" data-row="0" data-fmt="date">—</span></h3></div>
+            <div class="stats">
+              <div class="stat"><span>Khách đã mua (tích lũy)</span><b data-draw="num" data-source="tep_khach" data-field="khach_tich_luy" data-row="0" data-fmt="int">—</b></div>
+              <div class="stat"><span>Tăng trong 7 ngày</span><b data-draw="num" data-source="tep_khach" data-field="tang_7_ngay" data-row="0" data-fmt="int">—</b></div>
+            </div>
+            <div class="kspark" data-draw="kspark" data-source="vg_khach"></div>
+            <div class="tiers" data-draw="tiers" data-source="tep_khach"></div>
+            <p class="note">Chỉ thẻ Garena, khách có SĐT hoặc email (notebook game/16). Hạng: VIP Whale ≥ 2 triệu hoặc ≥ 10 đơn · Loyal ≥ 500 nghìn hoặc ≥ 5 đơn · Potential ≥ 2 đơn · New 1 đơn. Trạng thái theo lần mua cuối: Active ≤ 7 ngày · Cooling 8–21 ngày · At risk &gt; 21 ngày.</p>
+          </div>
+        </div>
+
+        <div class="slide s-bh" id="bao-hiem">
+          <div class="panel">
+            <div class="ph"><h3>Bảo hiểm · doanh thu và click / SMS thành công theo ngày</h3>
+              <div class="legend"><span style="--c:#27c2f0">Doanh thu</span><span style="--c:#f2b33d">Click / SMS thành công (trục phải)</span></div></div>
+            <div class="chart" id="bd-bao-hiem" data-draw="ch_bh" data-source="bh30"></div>
+          </div>
+          <div class="panel">
+            <h3>Phễu tháng <span data-draw="num" data-source="kpi" data-field="bh_thang" data-row="0" data-fmt="month">—</span></h3>
+            <div class="funnel" data-source="kpi">
+              <div class="fstep"><span>SMS gửi</span><div class="fbar"><i data-draw="fbar" data-field="bh_sms_mtd"></i><b data-draw="num" data-source="kpi" data-field="bh_sms_mtd" data-row="0" data-fmt="int">—</b></div></div>
+              <div class="frate">Gửi thành công <b data-draw="num" data-source="kpi" data-field="bh_deliv_rate" data-row="0" data-fmt="pct">—</b></div>
+              <div class="fstep"><span>SMS thành công</span><div class="fbar"><i data-draw="fbar" data-field="bh_delivered_mtd"></i><b data-draw="num" data-source="kpi" data-field="bh_delivered_mtd" data-row="0" data-fmt="int">—</b></div></div>
+              <div class="frate">Click / SMS thành công <b data-draw="num" data-source="kpi" data-field="bh_click_mtd_rate" data-row="0" data-fmt="pct2">—</b></div>
+              <div class="fstep"><span>Click</span><div class="fbar"><i data-draw="fbar" data-field="bh_click_mtd"></i><b data-draw="num" data-source="kpi" data-field="bh_click_mtd" data-row="0" data-fmt="int">—</b></div></div>
+              <div class="frate">Đơn / click <b data-draw="num" data-source="kpi" data-field="bh_cd_mtd_rate" data-row="0" data-fmt="pct2">—</b></div>
+              <div class="fstep"><span>Đơn thành công</span><div class="fbar"><i data-draw="fbar" data-field="bh_gd_mtd"></i><b data-draw="num" data-source="kpi" data-field="bh_gd_mtd" data-row="0" data-fmt="int">—</b></div></div>
+            </div>
+            <div class="stats">
+              <div class="stat"><span>Doanh thu tháng</span><b data-draw="num" data-source="kpi" data-field="bh_dt_thang" data-row="0" data-fmt="vnd">—</b></div>
+              <div class="stat"><span>Giá trị đơn trung bình</span><b data-draw="num" data-source="kpi" data-field="bh_aov_mtd" data-row="0" data-fmt="vnd">—</b></div>
+            </div>
+            <p class="note">Đối tác bảo hiểm AAA. Số liệu tạm lấy từ báo cáo vận hành (log bảo hiểm chưa vào được), có đến ngày <b data-draw="num" data-source="kpi" data-field="bh_ngay_cuoi" data-row="0" data-fmt="date">—</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel" id="tien-do-kpi">
+        <div class="ph"><h3>Tiến độ KPI tháng <span data-draw="num" data-source="kpi" data-field="thang" data-row="0" data-fmt="month">—</span></h3>
+          <p class="sub">còn <span data-draw="num" data-source="kpi" data-field="so_ngay_con_lai" data-row="0" data-fmt="int">—</span> ngày · vạch vàng = dự báo</p></div>
+        <div data-draw="kpicards" data-source="kpi_dv"></div>
+        <p class="tv-take" id="nhan-dinh">Ngày <b data-draw="num" data-source="kpi" data-field="ngay" data-row="0" data-fmt="date">—</b> tổng doanh thu
+          <b data-draw="num" data-source="kpi" data-field="tong_hq" data-row="0" data-fmt="vnd">—</b>,
+          <b data-draw="num" data-source="kpi" data-field="pct_tuan_truoc" data-row="0" data-fmt="delta">—</b> so với cùng thứ tuần trước.
+          Cần bình quân <b data-draw="num" data-source="kpi" data-field="can_moi_ngay" data-row="0" data-fmt="vnd">—</b> mỗi ngày còn lại để đạt KPI.</p>
+      </div>
+    </aside>
+  </section>
+
+  <footer class="tv-ticker" id="dai-chu-chay" aria-label="Tóm tắt chạy chữ"><div class="track" data-draw="ticker" data-source="kpi">—</div></footer>
+</div>
+
+<script>
+/* ===== Calcs: every derived number is worked out here so readers can see how ===== */
+dash.calc('kpi', {
+  title: 'Chỉ số hôm qua và lũy kế tháng',
+  description: 'Hôm qua = ngày mới nhất có số liệu. So sánh với hôm trước, cùng thứ tuần trước, 7 ngày trước, cùng kỳ tháng trước; % KPI, còn thiếu, cần mỗi ngày và dự báo cuối tháng theo bình quân ngày.',
+  inputs: ['vg_ngay', 'bh_ngay', 'ke_hoach'],
+  fn: (vigameNgay, baoHiemNgay, keHoach) => {
+    const n = (v) => +v || 0;
+    const V = new Map(vigameNgay.map((r) => [r.ngay, r]));
+    const B = new Map(baoHiemNgay.map((r) => [r.ngay, r]));
+    const dates = vigameNgay.map((r) => r.ngay).filter(Boolean).sort();
+    if (!dates.length) return [];
+    const D = dates[dates.length - 1];
+    const add = (d, k) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 10); };
+    const g = (m, d, f) => n(m.get(d) && m.get(d)[f]);
+    const tong = (d) => g(V, d, 'doanh_thu') + g(B, d, 'doanh_thu');
+    const pct = (a, b) => (b ? (a - b) / b : null);
+    const ratio = (a, b) => (b ? a / b : null);
+    const M = D.slice(0, 7), dd = +D.slice(8, 10);
+    const prevMonthLast = add(M + '-01', -1), PM = prevMonthLast.slice(0, 7);
+    const dimPrev = +prevMonthLast.slice(8, 10);
+    const dim = +add(add(M + '-01', 31).slice(0, 7) + '-01', -1).slice(8, 10);
+    const sumM = (rows, f, m, last) => rows.filter((r) => r.ngay && r.ngay.slice(0, 7) === m && +r.ngay.slice(8, 10) <= last).reduce((s, r) => s + n(r[f]), 0);
+    const sumR = (rows, f, a, b) => rows.filter((r) => r.ngay >= a && r.ngay <= b).reduce((s, r) => s + n(r[f]), 0);
+    const plan = (dv) => keHoach.filter((r) => r.thang === M && (!dv || r.dich_vu === dv)).reduce((s, r) => s + n(r.doanh_thu), 0);
+    const vg_mtd = sumM(vigameNgay, 'doanh_thu', M, dd), bh_mtd = sumM(baoHiemNgay, 'doanh_thu', M, dd), mtd = vg_mtd + bh_mtd;
+    const lastPm = Math.min(dd, dimPrev);
+    const mtd_pm = sumM(vigameNgay, 'doanh_thu', PM, lastPm) + sumM(baoHiemNgay, 'doanh_thu', PM, lastPm);
+    const kh = plan(), vg_kh = plan('vigame'), bh_kh = plan('bao_hiem');
+    const du_bao = mtd / dd * dim;
+    const con_ngay = dim - dd;
+    const thieu = (k, d) => (k ? Math.max(0, k - d) : null);
+    const moiNgay = (k, d) => (k ? (con_ngay > 0 ? Math.max(0, k - d) / con_ngay : null) : null);
+    const t7 = sumR(vigameNgay, 'doanh_thu', add(D, -6), D) + sumR(baoHiemNgay, 'doanh_thu', add(D, -6), D);
+    const t7p = sumR(vigameNgay, 'doanh_thu', add(D, -13), add(D, -7)) + sumR(baoHiemNgay, 'doanh_thu', add(D, -13), add(D, -7));
+    const vgDon = g(V, D, 'don_tc'), vgLoi = g(V, D, 'don_khong_tc');
+    const bhDates = baoHiemNgay.map((r) => r.ngay).filter(Boolean).sort();
+    const BD = bhDates.length ? bhDates[bhDates.length - 1] : null, MB = BD ? BD.slice(0, 7) : M;
+    const sumB = (f) => baoHiemNgay.filter((r) => r.ngay && r.ngay.slice(0, 7) === MB).reduce((s, r) => s + n(r[f]), 0);
+    const sms = sumB('sms'), deliv = sumB('delivered'), click = sumB('click'), gd = sumB('giao_dich'), bhDt = sumB('doanh_thu');
+    const deliv0 = (r) => (r && n(r.delivered) > 0 ? n(r.delivered) : null);
+    const raw = (m, d, f) => (m.get(d) && m.get(d)[f] != null ? n(m.get(d)[f]) : null);
+    const anySample = [...vigameNgay, ...baoHiemNgay, ...keHoach].some((r) => r.mau === true || r.mau === 1 || r.mau === 'true');
+    return [{
+      ngay: D, thang: M, so_ngay_da_qua: dd, so_ngay_thang: dim, co_mau: anySample ? 1 : 0,
+      tong_hq: tong(D), vg_hq: g(V, D, 'doanh_thu'), bh_hq: g(B, D, 'doanh_thu'),
+      pct_hom_truoc: V.has(add(D, -1)) ? pct(tong(D), tong(add(D, -1))) : null,
+      pct_tuan_truoc: V.has(add(D, -7)) ? pct(tong(D), tong(add(D, -7))) : null,
+      pct_tuan7: [...Array(14).keys()].every((k) => V.has(add(D, -k))) ? pct(t7, t7p) : null,
+      mtd, vg_mtd, bh_mtd,
+      pct_mom: [...Array(lastPm).keys()].every((k) => V.has(PM + '-' + String(k + 1).padStart(2, '0'))) ? pct(mtd, mtd_pm) : null,
+      ke_hoach: kh || null, pct_ke_hoach: ratio(mtd, kh), du_bao, pct_du_bao: ratio(du_bao, kh),
+      vg_pct_kh: ratio(vg_mtd, vg_kh), bh_pct_kh: ratio(bh_mtd, bh_kh),
+      so_ngay_con_lai: con_ngay, vg_kpi: vg_kh || null, bh_kpi: bh_kh || null,
+      con_thieu: thieu(kh, mtd), vg_con_thieu: thieu(vg_kh, vg_mtd), bh_con_thieu: thieu(bh_kh, bh_mtd),
+      can_moi_ngay: moiNgay(kh, mtd), vg_can_moi_ngay: moiNgay(vg_kh, vg_mtd), bh_can_moi_ngay: moiNgay(bh_kh, bh_mtd),
+      vg_don: vgDon, vg_don_loi: vgLoi, vg_ty_le_tc: ratio(vgDon, vgDon + vgLoi), vg_khach: g(V, D, 'khach'), vg_khach_moi: g(V, D, 'khach_moi'),
+      vg_dt_garena: raw(V, D, 'dt_garena'), vg_dt_imedia: raw(V, D, 'dt_imedia'), vg_don_garena: raw(V, D, 'don_garena'), vg_don_imedia: raw(V, D, 'don_imedia'),
+      vg_aov: ratio(g(V, D, 'doanh_thu'), vgDon),
+      vg_pct_tuan_truoc: V.has(add(D, -7)) ? pct(g(V, D, 'doanh_thu'), g(V, add(D, -7), 'doanh_thu')) : null,
+      bh_gd: g(B, D, 'giao_dich'), bh_ty_le_click: ratio(g(B, D, 'click'), deliv0(B.get(D))),
+      bh_pct_tuan_truoc: pct(g(B, D, 'doanh_thu'), g(B, add(D, -7), 'doanh_thu')),
+      bh_ngay_cuoi: BD, bh_thang: MB, bh_dt_thang: bhDt,
+      bh_sms_mtd: sms, bh_delivered_mtd: deliv, bh_click_mtd: click, bh_gd_mtd: gd,
+      bh_deliv_rate: ratio(deliv, sms), bh_click_mtd_rate: ratio(click, deliv), bh_cd_mtd_rate: ratio(gd, click),
+      bh_aov_mtd: ratio(bhDt, gd),
+      bh_pct_kpi_thang_bh: ratio(bhDt, keHoach.filter((r) => r.thang === MB && r.dich_vu === 'bao_hiem').reduce((s, r) => s + n(r.doanh_thu), 0))
+    }];
+  }
+});
+
+dash.calc('kpi_dv', {
+  title: 'Tiến độ KPI tháng theo dịch vụ',
+  description: 'Mỗi dịch vụ và tổng: KPI tháng, đã đạt (lũy kế đến ngày mới nhất), % KPI, còn thiếu, cần bình quân mỗi ngày còn lại, dự báo cuối tháng.',
+  inputs: ['vg_ngay', 'bh_ngay', 'ke_hoach'],
+  fn: (vigameNgay, baoHiemNgay, keHoach) => {
+    const n = (v) => +v || 0;
+    const dates = vigameNgay.map((r) => r.ngay).filter(Boolean).sort();
+    if (!dates.length) return [];
+    const D = dates[dates.length - 1], M = D.slice(0, 7), dd = +D.slice(8, 10);
+    const last = new Date(Date.UTC(+M.slice(0, 4), +M.slice(5, 7), 0)).getUTCDate();
+    const con_ngay = last - dd;
+    const mtd = (rows) => rows.filter((r) => r.ngay && r.ngay.slice(0, 7) === M && r.ngay <= D).reduce((s, r) => s + n(r.doanh_thu), 0);
+    const kpiOf = (dv) => keHoach.filter((r) => r.thang === M && (!dv || r.dich_vu === dv)).reduce((s, r) => s + n(r.doanh_thu), 0);
+    const row = (dich_vu, ten, dat, kpi) => ({
+      dich_vu, ten, kpi: kpi || null, dat,
+      pct: kpi ? dat / kpi : null,
+      con_thieu: kpi ? Math.max(0, kpi - dat) : null,
+      can_moi_ngay: kpi && con_ngay > 0 ? Math.max(0, kpi - dat) / con_ngay : null,
+      binh_quan_ngay: dat / dd,
+      du_bao: dat / dd * last,
+      pct_du_bao: kpi ? (dat / dd * last) / kpi : null,
+      so_ngay_con_lai: con_ngay
+    });
+    const vg = mtd(vigameNgay), bh = mtd(baoHiemNgay);
+    return [row('vigame', 'Thẻ game Vigame', vg, kpiOf('vigame')), row('bao_hiem', 'Bảo hiểm', bh, kpiOf('bao_hiem')),
+      row('tong', 'Tổng hai dịch vụ', vg + bh, kpiOf())];
+  }
+});
+
+dash.calc('ngay30', {
+  title: 'Doanh thu 30 ngày gần nhất',
+  description: 'Mỗi ngày: Vigame, bảo hiểm, tổng và trung bình 7 ngày của tổng.',
+  inputs: ['vg_ngay', 'bh_ngay'],
+  fn: (vigameNgay, baoHiemNgay) => {
+    const n = (v) => +v || 0;
+    const V = new Map(vigameNgay.map((r) => [r.ngay, n(r.doanh_thu)]));
+    const B = new Map(baoHiemNgay.map((r) => [r.ngay, n(r.doanh_thu)]));
+    const dates = vigameNgay.map((r) => r.ngay).filter(Boolean).sort();
+    if (!dates.length) return [];
+    const D = dates[dates.length - 1];
+    const add = (d, k) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 10); };
+    const tong = (d) => (V.get(d) || 0) + (B.get(d) || 0);
+    const first = dates[0], out = [];
+    for (let i = 29; i >= 0; i--) {
+      const d = add(D, -i);
+      if (d < first) continue;
+      let s = 0; for (let k = 0; k < 7; k++) s += tong(add(d, -k));
+      out.push({ ngay: d, vigame: V.get(d) || 0, bao_hiem: B.get(d) || 0, tong: tong(d), tb7: add(d, -6) >= first ? s / 7 : null });
+    }
+    return out;
+  }
+});
+
+dash.calc('the', {
+  title: 'Doanh thu theo loại thẻ',
+  description: 'Mỗi loại thẻ: doanh thu và đơn của ngày mới nhất và lũy kế tháng, tỷ trọng trong tháng.',
+  inputs: ['vg_the', 'vg_ngay'],
+  fn: (theRows, vigameNgay) => {
+    const n = (v) => +v || 0;
+    const dates = vigameNgay.map((r) => r.ngay).filter(Boolean).sort();
+    if (!dates.length) return [];
+    const D = dates[dates.length - 1], M = D.slice(0, 7);
+    const m = new Map();
+    const nph = (r) => String(r.nha_phat_hanh || (/^garena/i.test(r.loai_the || '') ? 'GARENA' : String(r.loai_the || '').split(' ')[0])).toUpperCase();
+    const get = (r) => m.get(r.loai_the) || (m.set(r.loai_the, { loai_the: r.loai_the, nha_phat_hanh: nph(r), dt_ngay: 0, don_ngay: 0, dt_thang: 0, don_thang: 0 }), m.get(r.loai_the));
+    theRows.forEach((r) => {
+      if (r.loai_ky === 'thang' && r.ky === M) { const o = get(r); o.dt_thang += n(r.doanh_thu); o.don_thang += n(r.don_tc); }
+      if (r.loai_ky === 'ngay' && r.ky === D) { const o = get(r); o.dt_ngay += n(r.doanh_thu); o.don_ngay += n(r.don_tc); }
+    });
+    const rows = [...m.values()];
+    const tot = rows.reduce((s, r) => s + r.dt_thang, 0);
+    rows.forEach((r) => { r.ty_trong = tot ? r.dt_thang / tot : null; });
+    return rows.sort((a, b) => b.dt_thang - a.dt_thang);
+  }
+});
+
+dash.calc('nph', {
+  title: 'Doanh thu theo nhà phát hành thẻ',
+  description: 'Garena, VNG, VTC…: doanh thu lũy kế tháng, tỷ trọng và doanh thu ngày mới nhất, cộng từ các loại thẻ.',
+  inputs: ['the'],
+  fn: (theoLoaiThe) => {
+    const m = new Map();
+    theoLoaiThe.forEach((r) => {
+      const o = m.get(r.nha_phat_hanh) || { nha_phat_hanh: r.nha_phat_hanh, dt_thang: 0, dt_ngay: 0, don_thang: 0 };
+      o.dt_thang += r.dt_thang; o.dt_ngay += r.dt_ngay; o.don_thang += r.don_thang; m.set(r.nha_phat_hanh, o);
+    });
+    const rows = [...m.values()].sort((a, b) => b.dt_thang - a.dt_thang);
+    const tot = rows.reduce((s, r) => s + r.dt_thang, 0);
+    rows.forEach((r) => { r.ty_trong = tot ? r.dt_thang / tot : null; });
+    return rows;
+  }
+});
+
+dash.calc('bh30', {
+  title: 'Bảo hiểm 30 ngày gần nhất',
+  description: 'Mỗi ngày: doanh thu, giao dịch, SMS, click, tỷ lệ click/SMS và tỷ lệ mua/click.',
+  inputs: ['bh_ngay'],
+  fn: (baoHiemNgay) => {
+    const n = (v) => +v || 0;
+    return baoHiemNgay.filter((r) => r.ngay).sort((a, b) => (a.ngay < b.ngay ? -1 : 1)).slice(-30).map((r) => ({
+      ngay: r.ngay, doanh_thu: n(r.doanh_thu), giao_dich: n(r.giao_dich), sms: n(r.sms), click: n(r.click),
+      delivered: n(r.delivered), tap_ban: r.tap_ban || null,
+      ty_le_click: n(r.delivered) ? n(r.click) / n(r.delivered) : null, ty_le_mua: n(r.click) ? n(r.giao_dich) / n(r.click) : null
+    }));
+  }
+});
+
+dash.calc('thang', {
+  title: 'Doanh thu theo tháng',
+  description: 'Mỗi tháng từ 08/2026: Vigame (theo bảng tháng nếu có, không thì cộng từ ngày), bảo hiểm, tổng, KPI, % KPI và so với tháng trước.',
+  inputs: ['vg_ngay', 'bh_ngay', 'ke_hoach', 'vg_thang'],
+  fn: (vigameNgay, baoHiemNgay, keHoach, vigameThang) => {
+    const n = (v) => +v || 0;
+    const m = new Map();
+    const get = (k) => m.get(k) || (m.set(k, { thang: k, vigame: 0, bao_hiem: 0, ke_hoach: 0, kpi_vigame: 0, kpi_bao_hiem: 0 }), m.get(k));
+    const dates = vigameNgay.map((r) => r.ngay).filter(Boolean).sort();
+    const D = dates.length ? dates[dates.length - 1] : null;
+    const curM = D && D.slice(0, 7), dd = D ? +D.slice(8, 10) : 0;
+    const dim = D ? new Date(Date.UTC(+curM.slice(0, 4), +curM.slice(5, 7), 0)).getUTCDate() : 0;
+    vigameNgay.forEach((r) => { if (r.ngay && r.ngay >= '2026-08-01') get(r.ngay.slice(0, 7)).vigame += n(r.doanh_thu); });
+    baoHiemNgay.forEach((r) => { if (r.ngay) get(r.ngay.slice(0, 7)).bao_hiem += n(r.doanh_thu); });
+    vigameThang.forEach((r) => { if (r.thang && r.thang >= '2026-08') { const o = get(r.thang); o.vigame = n(r.doanh_thu); o.chi_garena = r.dt_imedia == null ? 1 : 0; } });
+    keHoach.forEach((r) => { if (m.has(r.thang)) { const o = get(r.thang); if (r.dich_vu === 'vigame') o.kpi_vigame += n(r.doanh_thu); else if (r.dich_vu === 'bao_hiem') o.kpi_bao_hiem += n(r.doanh_thu); } });
+    const rows = [...m.values()].sort((a, b) => (a.thang < b.thang ? -1 : 1));
+    // KPI tổng của tháng chỉ có khi mọi dịch vụ có doanh thu trong tháng đều có KPI (thiếu KPI Vigame thì không so tổng với riêng KPI bảo hiểm)
+    rows.forEach((r) => { r.ke_hoach = (r.vigame > 0 && !r.kpi_vigame) || (r.bao_hiem > 0 && !r.kpi_bao_hiem) ? 0 : r.kpi_vigame + r.kpi_bao_hiem;
+      r.pct_kpi_vigame = r.kpi_vigame ? r.vigame / r.kpi_vigame : null; r.pct_kpi_bao_hiem = r.kpi_bao_hiem ? r.bao_hiem / r.kpi_bao_hiem : null; });
+    rows.forEach((r, i) => {
+      r.tong = r.vigame + r.bao_hiem;
+      r.pct_ke_hoach = r.ke_hoach ? r.tong / r.ke_hoach : null;
+      r.pct_mom = i && rows[i - 1].tong ? (r.tong - rows[i - 1].tong) / rows[i - 1].tong : null;
+      r.dang_chay = r.thang === curM && dd < dim ? 1 : 0;
+      r.du_bao = r.dang_chay ? r.tong / dd * dim : r.tong;
+      r.chenh_lech = r.ke_hoach ? r.tong - r.ke_hoach : null;
+      r.trang_thai = !r.ke_hoach ? 'Chưa có KPI' : r.tong >= r.ke_hoach ? 'Vượt KPI' : r.dang_chay ? 'Đang chạy' : 'Chưa đạt';
+      if (!r.ke_hoach) r.ke_hoach = null;
+    });
+    return rows;
+  }
+});
+
+dash.calc('khach_thang', {
+  title: 'Khách hàng Vigame theo tháng',
+  description: 'Thẻ Garena từ 08/2026: doanh thu từ khách mới, khách quay lại, khách không định danh (tháng đang chạy có thể chỉ chia đến một ngày trước, xem den_ngay); số khách; tỷ lệ thanh toán thành công; giá trị đơn trung bình.',
+  inputs: ['vg_thang'],
+  fn: (vigameThang) => vigameThang.filter((r) => r.thang >= '2026-08').sort((a, b) => (a.thang < b.thang ? -1 : 1)).map((r) => ({
+    thang: r.thang, gmv_khach_moi: +r.gmv_khach_moi || 0, gmv_khach_quay_lai: +r.gmv_khach_quay_lai || 0, gmv_anon: +r.gmv_anon || 0,
+    dt_garena: +r.dt_garena || 0, khach: +r.khach || 0, khach_moi: +r.khach_moi || 0, khach_quay_lai: +r.khach_quay_lai || 0,
+    ty_le_tc: r.ty_le_tc == null ? null : +r.ty_le_tc, aov: r.aov == null ? null : +r.aov,
+    tong_chia: (+r.gmv_khach_moi || 0) + (+r.gmv_khach_quay_lai || 0) + (+r.gmv_anon || 0),
+    pct_quay_lai: ((+r.gmv_khach_moi || 0) + (+r.gmv_khach_quay_lai || 0) + (+r.gmv_anon || 0)) ? (+r.gmv_khach_quay_lai || 0) / ((+r.gmv_khach_moi || 0) + (+r.gmv_khach_quay_lai || 0) + (+r.gmv_anon || 0)) : null,
+    den_ngay: r.chia_khach_den || r.den_ngay || null
+  }))
+});
+
+dash.calc('tep_khach', {
+  title: 'Tệp khách Vigame mới nhất',
+  description: 'Tệp khách thẻ Garena tích lũy tại ngày mới nhất: hạng, trạng thái, tăng so với 7 ngày trước.',
+  inputs: ['vg_khach'],
+  fn: (vigameKhach) => {
+    const rows = vigameKhach.filter((r) => r.dt).sort((a, b) => (a.dt < b.dt ? -1 : 1));
+    if (!rows.length) return [];
+    const L = rows[rows.length - 1];
+    const t = new Date(L.dt + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 7);
+    const truoc = rows.filter((r) => r.dt <= t.toISOString().slice(0, 10)).pop();
+    const n = (v) => +v || 0;
+    return [{ dt: L.dt, khach_tich_luy: n(L.khach_tich_luy), vip_whale: n(L.vip_whale), loyal: n(L.loyal), potential: n(L.potential), new: n(L.new),
+      active: n(L.active), cooling: n(L.cooling), at_risk: n(L.at_risk), chua_mua_lai: n(L.chua_mua_lai),
+      tang_7_ngay: truoc ? n(L.khach_tich_luy) - n(truoc.khach_tich_luy) : null,
+      pct_mua_lai: n(L.khach_tich_luy) ? 1 - n(L.chua_mua_lai) / n(L.khach_tich_luy) : null }];
+  }
+});
+
+dash.calc('thanh_tich', {
+  title: 'Chuỗi tháng vượt KPI',
+  description: 'Số tháng liên tiếp (đã kết thúc) có doanh thu tổng từ KPI trở lên, tính đến tháng gần nhất đã kết thúc; % KPI và phần vượt của tháng đó.',
+  inputs: ['thang'],
+  fn: (theoThang) => {
+    const done = theoThang.filter((r) => !r.dang_chay);
+    let chuoi = 0;
+    for (let i = done.length - 1; i >= 0; i--) { if (done[i].ke_hoach && done[i].tong >= done[i].ke_hoach) chuoi++; else break; }
+    const g = done[done.length - 1];
+    if (!g) return [];
+    return [{ chuoi, so_thang_vuot: done.filter((r) => r.ke_hoach && r.tong >= r.ke_hoach).length, thang_gan: g.thang,
+      pct_gan: g.pct_ke_hoach, vuot_gan: g.ke_hoach ? g.tong - g.ke_hoach : null }];
+  }
+});
+</script>
+
+<script>
+/* ===== Formatting + shared helpers (on window so every script can use them) ===== */
+(() => {
+  const vn = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' ₫'] });
+  const int = vn.format(',.0f'), p1 = vn.format('.1%'), p2 = vn.format('.2%');
+  const parse = d3.utcParse('%Y-%m-%d');
+  const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  const short = (v) => {
+    const a = Math.abs(v);
+    if (a >= 1e9) return vn.format(',.1f')(v / 1e9).replace(/,0$/, '') + ' tỷ';
+    if (a >= 1e6) return vn.format(',.0f')(v / 1e6) + ' tr';
+    if (a >= 1e3) return vn.format(',.0f')(v / 1e3) + ' N';
+    return int(v);
+  };
+  const fmt = (v, kind) => {
+    if (v === null || v === undefined || v === '' || (typeof v === 'number' && !isFinite(v))) return null;
+    switch (kind) {
+      case 'vnd': return int(v) + ' ₫';
+      case 'vnd0': case 'int': return int(v);
+      case 'pct': return p1(v);
+      case 'pct2': return p2(v);
+      case 'delta': return (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '■ ') + p1(v);
+      case 'date': { const d = parse(v); return d ? WD[d.getUTCDay()] + ' ' + d3.utcFormat('%d/%m/%Y')(d) : v; }
+      case 'month': return v.slice(5, 7) + '/' + v.slice(0, 4);
+      default: return String(v);
+    }
+  };
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.tv = { vn, int, short, fmt, parse, WD, reduce, dm: d3.utcFormat('%d/%m'),
+    BLUE: '#2f7df6', CYAN: '#27c2f0', GOLD: '#f2b33d', LINE: 'rgba(140,170,230,.14)', INK: '#e8eef8', INK2: '#a3b1c8' };
+
+  window.tvTip = (box) => {
+    let t = box.querySelector(':scope > .tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.style.display = 'none'; box.appendChild(t); }
+    return {
+      show(ev, title, lines) {
+        t.replaceChildren();
+        const b = document.createElement('b'); b.textContent = title; t.appendChild(b);
+        lines.forEach((l) => { const d = document.createElement('div'); d.textContent = l; t.appendChild(d); });
+        t.style.display = 'block';
+        const r = box.getBoundingClientRect(), [x, y] = [ev.clientX - r.left, ev.clientY - r.top];
+        const w = t.offsetWidth, h = t.offsetHeight;
+        t.style.left = Math.max(0, Math.min(r.width - w, x + 14)) + 'px';
+        t.style.top = Math.max(0, y - h - 12) + 'px';
+      },
+      hide() { t.style.display = 'none'; }
+    };
+  };
+})();
+</script>
+
+<script>
+/* ===== Numbers (count up once on first data), ring, funnel bars ===== */
+const tvSeen = new WeakSet();
+function tvRow(el) {
+  const s = dash.data(el.dataset.source);
+  if (s.status !== 'ok' || !Array.isArray(s.data) || !s.data.length) return { s, row: null };
+  return { s, row: s.data[+(el.dataset.row || 0)] };
+}
+dash.draw('num', (el) => {
+  const { s, row } = tvRow(el);
+  el.classList.toggle('dash-skeleton', s.status === 'loading');
+  el.classList.remove('up', 'down');
+  if (!row) { el.textContent = '—'; return; }
+  const v = row[el.dataset.field], kind = el.dataset.fmt;
+  const txt = tv.fmt(v, kind);
+  if (txt === null) { el.textContent = '—'; return; }
+  if (kind === 'delta') el.classList.add(v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
+  const countable = (kind === 'vnd' || kind === 'vnd0' || kind === 'int') && typeof v === 'number';
+  if (!countable || tv.reduce || tvSeen.has(el)) { el.textContent = txt; tvSeen.add(el); return; }
+  tvSeen.add(el);
+  const t0 = performance.now(), dur = 1400;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = k < 1 ? tv.fmt(Math.round(v * e), kind) : txt;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+
+dash.draw('ring', (el) => {
+  const { row } = tvRow(el);
+  const v = row ? row.pct_ke_hoach : null;
+  const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('viewBox', '0 0 120 120').attr('role', 'img')
+    .attr('aria-label', v == null ? 'Chưa có KPI tháng' : 'Đạt ' + tv.fmt(v, 'pct') + ' KPI tháng');
+  let defs = svg.select('defs');
+  if (defs.empty()) {
+    defs = svg.append('defs');
+    const g = defs.append('linearGradient').attr('id', 'ringg').attr('x1', 0).attr('y1', 0).attr('x2', 1).attr('y2', 1);
+    g.append('stop').attr('offset', 0).attr('stop-color', '#27c2f0');
+    g.append('stop').attr('offset', 1).attr('stop-color', '#2f7df6');
+    svg.append('circle').attr('class', 'bg').attr('cx', 60).attr('cy', 60).attr('r', 50).attr('fill', 'none').attr('stroke', tv.LINE).attr('stroke-width', 12);
+    svg.append('circle').attr('class', 'fg').attr('cx', 60).attr('cy', 60).attr('r', 50).attr('fill', 'none').attr('stroke', 'url(#ringg)')
+      .attr('stroke-width', 12).attr('stroke-linecap', 'round').attr('transform', 'rotate(-90 60 60)')
+      .attr('stroke-dasharray', 2 * Math.PI * 50).attr('stroke-dashoffset', 2 * Math.PI * 50);
+    svg.append('text').attr('class', 'v').attr('x', 60).attr('y', 62).attr('text-anchor', 'middle').attr('fill', tv.INK)
+      .attr('font-size', 24).attr('font-weight', 800).attr('font-family', 'inherit');
+    svg.append('text').attr('class', 'l').attr('x', 60).attr('y', 82).attr('text-anchor', 'middle').attr('fill', tv.INK2).attr('font-size', 11).attr('font-family', 'inherit');
+  }
+  const C = 2 * Math.PI * 50, k = v == null ? 0 : Math.max(0, Math.min(1, v));
+  const fg = svg.select('.fg');
+  (tv.reduce ? fg : fg.transition().duration(1600).ease(d3.easeCubicOut)).attr('stroke-dashoffset', C * (1 - k))
+    .attr('stroke', v != null && v >= 1 ? '#3ad29f' : 'url(#ringg)');
+  svg.select('.v').text(v == null ? '—' : tv.fmt(v, 'pct'));
+  svg.select('.l').text(v == null ? 'chưa có KPI' : 'đạt KPI');
+});
+
+dash.draw('fbar', (el) => {
+  const s = dash.data('kpi');
+  const row = s.status === 'ok' && s.data && s.data[0];
+  if (!row) { el.style.width = '0'; return; }
+  const max = Math.max(row.bh_sms_mtd || 0, 1);
+  const w = Math.max(2, 100 * (row[el.dataset.field] || 0) / max);
+  el.style.width = (el.dataset.field === 'bh_sms_mtd' ? 100 : Math.min(100, Math.max(w, 4))) + '%';
+});
+</script>
+
+<script>
+/* ===== Charts ===== */
+function tvStatus(el, id) {
+  const s = dash.data(id);
+  if (s.status === 'ok' && s.data && s.data.length) return s;
+  d3.select(el).selectAll('svg').remove();
+  let p = el.querySelector(':scope > p.note');
+  if (!p) { p = document.createElement('p'); p.className = 'note'; el.appendChild(p); }
+  p.textContent = s.status === 'loading' ? 'Đang tải…' : s.status === 'error' ? 'Không tải được số liệu cho biểu đồ này.' : 'Chưa có số liệu.';
+  return null;
+}
+function tvClear(el) { const p = el.querySelector(':scope > p.note'); if (p) p.remove(); }
+function tvFrame(el, m) {
+  const W = Math.max(280, el.clientWidth), H = Math.max(220, el.clientHeight || 300);
+  const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'none');
+  return { svg, W, H, iw: W - m.l - m.r, ih: H - m.t - m.b };
+}
+const tvFirst = new WeakSet();
+
+dash.draw('ch_ngay', (el) => {
+  const s = tvStatus(el, 'ngay30'); if (!s) return; tvClear(el);
+  const rows = s.data, fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const m = { t: 10, r: 10, b: 2.4 * fs, l: 4.5 * fs };
+  const { svg, W, H, iw, ih } = tvFrame(el, m);
+  svg.attr('role', 'img').attr('aria-label', 'Biểu đồ cột doanh thu từng ngày trong 30 ngày, chia Vigame và bảo hiểm, kèm đường trung bình 7 ngày');
+  const x = d3.scaleBand().domain(rows.map((r) => r.ngay)).range([m.l, W - m.r]).padding(0.22);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.tong, r.tb7 || 0)) * 1.12 || 1]).nice().range([H - m.b, m.t]);
+  svg.selectAll('g.grid').data([0]).join('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(''));
+  svg.selectAll('g.ya').data([0]).join('g').attr('class', 'axis ya').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickFormat(tv.short)).call((g) => g.select('.domain').remove());
+  const every = Math.ceil(rows.length / Math.max(4, Math.floor(iw / (4.2 * fs))));
+  svg.selectAll('g.xa').data([0]).join('g').attr('class', 'axis xa').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(rows.map((r) => r.ngay).filter((_, i) => (rows.length - 1 - i) % every === 0))
+      .tickFormat((d) => tv.dm(tv.parse(d))).tickSizeOuter(0));
+  const first = !tvFirst.has(el) && !tv.reduce; tvFirst.add(el);
+  const g = svg.selectAll('g.bars').data([0]).join('g').attr('class', 'bars');
+  const col = g.selectAll('g.col').data(rows, (r) => r.ngay).join('g').attr('class', 'col');
+  const seg = (sel, cls, y0, y1, color) => {
+    const r = col.selectAll('rect.' + cls).data((d) => [d]).join('rect').attr('class', cls).attr('x', (d) => x(d.ngay)).attr('width', x.bandwidth())
+      .attr('rx', Math.min(4, x.bandwidth() / 3)).style('fill', color);
+    if (first) r.attr('y', y(0)).attr('height', 0).transition().delay((d, i) => rows.indexOf(d) * 25).duration(900).ease(d3.easeCubicOut)
+      .attr('y', (d) => y(y1(d))).attr('height', (d) => Math.max(0, y(y0(d)) - y(y1(d))));
+    else r.attr('y', (d) => y(y1(d))).attr('height', (d) => Math.max(0, y(y0(d)) - y(y1(d))));
+  };
+  seg(col, 'vg', () => 0, (d) => d.vigame, tv.BLUE);
+  seg(col, 'bh', (d) => d.vigame, (d) => d.tong, tv.CYAN);
+  const last = rows[rows.length - 1];
+  col.selectAll('rect.vg').style('opacity', (d) => (d === last ? 1 : 0.82));
+  const line = d3.line().defined((d) => d.tb7 != null).x((d) => x(d.ngay) + x.bandwidth() / 2).y((d) => y(d.tb7));
+  const path = svg.selectAll('path.ma').data([rows]).join('path').attr('class', 'ma').attr('d', line)
+    .style('fill', 'none').style('stroke', tv.GOLD).style('stroke-width', 3);
+  if (first) { const L = path.node().getTotalLength(); path.attr('stroke-dasharray', `${L} ${L}`).attr('stroke-dashoffset', L).transition().delay(500).duration(1400).attr('stroke-dashoffset', 0); }
+  svg.selectAll('circle.end').data(last.tb7 != null ? [last] : []).join('circle').attr('class', 'end').attr('r', 5)
+    .attr('cx', (d) => x(d.ngay) + x.bandwidth() / 2).attr('cy', (d) => y(d.tb7)).style('fill', tv.GOLD);
+  svg.selectAll('text.lastv').data([last]).join('text').attr('class', 'lastv').attr('text-anchor', 'end')
+    .attr('x', (d) => Math.min(W - m.r, x(d.ngay) + x.bandwidth())).attr('y', (d) => y(d.tong) - 8)
+    .style('fill', tv.INK).style('font-weight', 700).text((d) => tv.short(d.tong));
+  const tip = tvTip(el);
+  col.selectAll('rect.hit').data((d) => [d]).join('rect').attr('class', 'hit').attr('x', (d) => x(d.ngay)).attr('width', x.bandwidth())
+    .attr('y', m.t).attr('height', ih).style('fill', 'transparent')
+    .on('mousemove', (ev, d) => tip.show(ev, tv.fmt(d.ngay, 'date'), ['Vigame: ' + tv.fmt(d.vigame, 'vnd'), 'Bảo hiểm: ' + tv.fmt(d.bao_hiem, 'vnd'),
+      'Tổng: ' + tv.fmt(d.tong, 'vnd'), 'TB 7 ngày: ' + (d.tb7 == null ? 'chưa đủ 7 ngày' : tv.fmt(Math.round(d.tb7), 'vnd'))]))
+    .on('mouseleave', () => tip.hide());
+});
+
+dash.draw('tbl7', (tb) => {
+  const s = dash.data('ngay30');
+  if (s.status !== 'ok' || !s.data.length) { tb.replaceChildren(); return; }
+  const rows = s.data.slice(-7).reverse();
+  d3.select(tb).selectAll('tr').data(rows, (r) => r.ngay).join('tr').attr('data-key', (r) => r.ngay)
+    .selectAll('td').data((r) => [tv.fmt(r.ngay, 'date'), tv.int(r.vigame), tv.int(r.bao_hiem), tv.int(r.tong)]).join('td').text((d) => d);
+});
+
+const NPH_COLORS = ['#2f7df6', '#27c2f0', '#8b8ff8', '#4c6a9c', '#2c3e5f'];
+const NPH_TEN = { GARENA: 'Garena', VINAGAME: 'VNG (Zing)', VTC: 'VTC', SCOIN: 'Scoin', FUNCARD: 'Funcard', GOSU: 'Gosu', KUL: 'Kul' };
+const nphTen = (k) => NPH_TEN[k] || k;
+
+dash.draw('ch_nph', (el) => {
+  const s = tvStatus(el, 'nph'); if (!s) return; tvClear(el);
+  const rows = s.data.filter((r) => r.dt_thang > 0);
+  const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('viewBox', '0 0 200 200').attr('role', 'img')
+    .attr('aria-label', 'Biểu đồ vành khuyên thị phần doanh thu theo nhà phát hành thẻ');
+  const g = svg.selectAll('g.arcs').data([0]).join('g').attr('class', 'arcs').attr('transform', 'translate(100,100)');
+  const pie = d3.pie().sort(null).value((d) => d.dt_thang).padAngle(0.012);
+  const arc = d3.arc().innerRadius(68).outerRadius(96).cornerRadius(3);
+  const first = !tvFirst.has(el) && !tv.reduce; tvFirst.add(el);
+  const paths = g.selectAll('path').data(pie(rows), (d) => d.data.nha_phat_hanh).join('path')
+    .style('fill', (d, i) => NPH_COLORS[i % NPH_COLORS.length]);
+  if (first) paths.transition().duration(1200).ease(d3.easeCubicOut).attrTween('d', (d) => { const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d); return (t) => arc(i(t)); });
+  else paths.attr('d', arc);
+  const top = rows[0];
+  svg.selectAll('text.c1').data([top]).join('text').attr('class', 'c1').attr('x', 100).attr('y', 100).attr('text-anchor', 'middle')
+    .style('fill', tv.INK).style('font-size', '30px').style('font-weight', 700).text((d) => (d ? tv.fmt(d.ty_trong, 'pct') : '—'));
+  svg.selectAll('text.c2').data([top]).join('text').attr('class', 'c2').attr('x', 100).attr('y', 124).attr('text-anchor', 'middle')
+    .style('fill', tv.INK2).style('font-size', '13px').style('font-weight', 600).text((d) => (d ? nphTen(d.nha_phat_hanh) : ''));
+  const tip = tvTip(el);
+  paths.on('mousemove', (ev, d) => tip.show(ev, nphTen(d.data.nha_phat_hanh), ['Lũy kế tháng: ' + tv.fmt(d.data.dt_thang, 'vnd'),
+    'Tỷ trọng: ' + tv.fmt(d.data.ty_trong, 'pct'), 'Hôm qua: ' + tv.fmt(d.data.dt_ngay, 'vnd')])).on('mouseleave', () => tip.hide());
+});
+
+dash.draw('nphlist', (el) => {
+  const s = dash.data('nph');
+  if (s.status !== 'ok') { el.replaceChildren(); return; }
+  const rows = d3.select(el).selectAll('div').data(s.data, (r) => r.nha_phat_hanh).join((e) => {
+    const d = e.append('div'); d.append('i'); d.append('span'); d.append('b'); d.append('em'); return d;
+  });
+  rows.select('i').style('background', (d, i) => NPH_COLORS[i % NPH_COLORS.length]);
+  rows.select('span').text((d) => nphTen(d.nha_phat_hanh));
+  rows.select('b').text((d) => tv.int(d.dt_thang) + ' ₫');
+  rows.select('em').text((d) => tv.fmt(d.ty_trong, 'pct') || '—');
+});
+
+dash.draw('tblthe', (tb) => {
+  const s = dash.data('the');
+  if (s.status !== 'ok' || !s.data.length) { tb.replaceChildren(); return; }
+  const rows = s.data.filter((r) => r.dt_thang > 0 || r.dt_ngay > 0).slice(0, 9);
+  const max = d3.max(rows, (r) => r.dt_thang) || 1;
+  const tr = d3.select(tb).selectAll('tr').data(rows, (r) => r.loai_the).join((e) => {
+    const t = e.append('tr');
+    t.append('td').attr('class', 'rk');
+    const nm = t.append('td').attr('class', 'nm'); nm.append('b'); nm.append('small');
+    t.append('td').attr('class', 'br').append('div').attr('class', 'rbar').append('i').style('width', '0%');
+    t.append('td').attr('class', 'v'); t.append('td').attr('class', 'mu'); t.append('td').attr('class', 'mu');
+    return t;
+  }).attr('data-key', (r) => r.loai_the).attr('class', (r, i) => (i === 0 ? 'top' : ''));
+  tr.order();
+  tr.select('td.rk').text((r, i) => i + 1);
+  tr.select('td.nm b').text((r) => r.loai_the);
+  tr.select('td.nm small').text((r) => nphTen(r.nha_phat_hanh));
+  const bars = tr.select('.rbar i');
+  (tv.reduce ? bars : bars.transition().duration(1100).ease(d3.easeCubicOut)).style('width', (r) => (100 * r.dt_thang / max) + '%');
+  tr.select('td.v').text((r) => tv.int(r.dt_thang) + ' ₫');
+  tr.selectAll('td.mu').data((r) => [tv.fmt(r.ty_trong, 'pct') || '—', tv.int(r.dt_ngay) + ' ₫']).text((d) => d);
+});
+
+dash.draw('ch_bh', (el) => {
+  const s = tvStatus(el, 'bh30'); if (!s) return; tvClear(el);
+  const rows = s.data, fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const m = { t: 10, r: 4 * fs, b: 2.4 * fs, l: 4.5 * fs };
+  const { svg, W, H, iw, ih } = tvFrame(el, m);
+  svg.attr('role', 'img').attr('aria-label', 'Biểu đồ cột doanh thu bảo hiểm theo ngày và đường tỷ lệ click trên SMS');
+  const x = d3.scaleBand().domain(rows.map((r) => r.ngay)).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.doanh_thu) || 1) * 1.12]).nice().range([H - m.b, m.t]);
+  const y2 = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.ty_le_click || 0) || 0.01) * 1.25]).nice().range([H - m.b, m.t]);
+  svg.selectAll('g.grid').data([0]).join('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(''));
+  svg.selectAll('g.ya').data([0]).join('g').attr('class', 'axis ya').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(tv.short)).call((g) => g.select('.domain').remove());
+  svg.selectAll('g.ya2').data([0]).join('g').attr('class', 'axis ya2').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(y2).ticks(5).tickFormat(tv.vn.format('.1%'))).call((g) => g.select('.domain').remove());
+  const every = Math.ceil(rows.length / Math.max(3, Math.floor(iw / (4.2 * fs))));
+  svg.selectAll('g.xa').data([0]).join('g').attr('class', 'axis xa').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(rows.map((r) => r.ngay).filter((_, i) => (rows.length - 1 - i) % every === 0)).tickFormat((d) => tv.dm(tv.parse(d))).tickSizeOuter(0));
+  const first = !tvFirst.has(el) && !tv.reduce; tvFirst.add(el);
+  const b = svg.selectAll('rect.b').data(rows, (r) => r.ngay).join('rect').attr('class', 'b').attr('x', (d) => x(d.ngay)).attr('width', x.bandwidth())
+    .attr('rx', Math.min(4, x.bandwidth() / 3)).style('fill', tv.CYAN);
+  if (first) b.attr('y', y(0)).attr('height', 0).transition().delay((d, i) => i * 25).duration(900).attr('y', (d) => y(d.doanh_thu)).attr('height', (d) => y(0) - y(d.doanh_thu));
+  else b.attr('y', (d) => y(d.doanh_thu)).attr('height', (d) => y(0) - y(d.doanh_thu));
+  const pts = rows.filter((r) => r.ty_le_click != null);
+  const ln = d3.line().x((d) => x(d.ngay) + x.bandwidth() / 2).y((d) => y2(d.ty_le_click));
+  svg.selectAll('path.rt').data([pts]).join('path').attr('class', 'rt').attr('d', ln).style('fill', 'none').style('stroke', tv.GOLD).style('stroke-width', 3);
+  svg.selectAll('circle.rt').data(pts, (r) => r.ngay).join('circle').attr('class', 'rt').attr('r', 3.5)
+    .attr('cx', (d) => x(d.ngay) + x.bandwidth() / 2).attr('cy', (d) => y2(d.ty_le_click)).style('fill', tv.GOLD);
+  const tip = tvTip(el);
+  svg.selectAll('rect.hit').data(rows, (r) => r.ngay).join('rect').attr('class', 'hit').attr('x', (d) => x(d.ngay)).attr('width', x.bandwidth())
+    .attr('y', m.t).attr('height', ih).style('fill', 'transparent')
+    .on('mousemove', (ev, d) => tip.show(ev, tv.fmt(d.ngay, 'date'), ['Doanh thu: ' + tv.fmt(d.doanh_thu, 'vnd'), 'Giao dịch: ' + tv.int(d.giao_dich),
+      'SMS gửi: ' + tv.int(d.sms) + ' · thành công: ' + tv.int(d.delivered), 'Click: ' + tv.int(d.click) + ' · CRC: ' + (tv.fmt(d.ty_le_click, 'pct2') || '—'),
+      'Đơn / click: ' + (tv.fmt(d.ty_le_mua, 'pct2') || '—') + (d.tap_ban ? ' · ' + d.tap_ban : '')]))
+    .on('mouseleave', () => tip.hide());
+});
+
+dash.draw('ch_thang', (el) => {
+  const s = tvStatus(el, 'thang'); if (!s) return; tvClear(el);
+  const rows = s.data, fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const m = { t: 3.6 * fs, r: 10, b: 2.4 * fs, l: 4.5 * fs };
+  const { svg, W, H, iw, ih } = tvFrame(el, m);
+  svg.attr('role', 'img').attr('aria-label', 'Biểu đồ cột doanh thu từng tháng so với mức KPI, phần vượt KPI tô xanh lá');
+  const OK = '#3ad29f';
+  const x = d3.scaleBand().domain(rows.map((r) => r.thang)).range([m.l, W - m.r]).padding(0.38);
+  const y = d3.scaleLinear().domain([0, (d3.max(rows, (r) => Math.max(r.tong, r.du_bao || 0, r.ke_hoach || 0)) || 1) * 1.05]).nice().range([H - m.b, m.t]);
+  svg.selectAll('g.grid').data([0]).join('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(''));
+  svg.selectAll('g.ya').data([0]).join('g').attr('class', 'axis ya').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(tv.short)).call((g) => g.select('.domain').remove());
+  svg.selectAll('g.xa').data([0]).join('g').attr('class', 'axis xa').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickFormat((d) => 'Tháng ' + tv.fmt(d, 'month')).tickSizeOuter(0)).call((g) => g.selectAll('text').style('font-weight', 600));
+  const first = !tvFirst.has(el) && !tv.reduce; tvFirst.add(el);
+  const col = svg.selectAll('g.col').data(rows, (r) => r.thang).join('g').attr('class', 'col');
+  const base = (d) => (d.ke_hoach ? Math.min(d.tong, d.ke_hoach) : d.tong);
+  const grow = (sel, y0, y1, delay) => {
+    if (first) sel.attr('y', y(y0Val(sel, y0))).attr('height', 0).transition().delay(delay).duration(900).ease(d3.easeCubicOut)
+      .attr('y', (d) => y(y1(d))).attr('height', (d) => Math.max(0, y(y0(d)) - y(y1(d))));
+    else sel.attr('y', (d) => y(y1(d))).attr('height', (d) => Math.max(0, y(y0(d)) - y(y1(d))));
+  };
+  const y0Val = () => 0;
+  col.selectAll('rect.fc').data((d) => (d.dang_chay ? [d] : [])).join('rect').attr('class', 'fc').attr('x', (d) => x(d.thang)).attr('width', x.bandwidth())
+    .attr('y', (d) => y(d.du_bao)).attr('height', (d) => Math.max(0, y(d.tong) - y(d.du_bao))).attr('rx', 6)
+    .style('fill', 'none').style('stroke', '#5b86c9').style('stroke-width', 2).style('stroke-dasharray', '5 4');
+  const b1 = col.selectAll('rect.b1').data((d) => [d]).join('rect').attr('class', 'b1').attr('x', (d) => x(d.thang)).attr('width', x.bandwidth()).attr('rx', 6)
+    .style('fill', (d) => (d.dang_chay ? '#355a93' : tv.BLUE));
+  grow(b1, () => 0, base, (d) => rows.indexOf(d) * 120);
+  const b2 = col.selectAll('rect.b2').data((d) => (d.ke_hoach && d.tong > d.ke_hoach ? [d] : [])).join('rect').attr('class', 'b2')
+    .attr('x', (d) => x(d.thang)).attr('width', x.bandwidth()).attr('rx', 6).style('fill', OK);
+  grow(b2, (d) => d.ke_hoach, (d) => d.tong, (d) => 900 + rows.indexOf(d) * 120);
+  col.selectAll('line.kh').data((d) => (d.ke_hoach ? [d] : [])).join('line').attr('class', 'kh')
+    .attr('x1', (d) => x(d.thang) - 8).attr('x2', (d) => x(d.thang) + x.bandwidth() + 8).attr('y1', (d) => y(d.ke_hoach)).attr('y2', (d) => y(d.ke_hoach))
+    .style('stroke', tv.GOLD).style('stroke-width', 3).style('stroke-dasharray', '7 4');
+  const topY = (d) => y(Math.max(d.tong, d.du_bao || 0, d.ke_hoach || 0));
+  col.selectAll('text.p').data((d) => [d]).join('text').attr('class', 'p').attr('text-anchor', 'middle')
+    .attr('x', (d) => x(d.thang) + x.bandwidth() / 2).attr('y', (d) => topY(d) - 1.6 * fs)
+    .style('fill', (d) => (d.trang_thai === 'Vượt KPI' ? OK : d.trang_thai === 'Chưa đạt' ? '#ff6b6b' : tv.INK)).style('font-weight', 700).style('font-size', '1.15em')
+    .text((d) => (d.pct_ke_hoach == null ? tv.short(d.tong) : tv.fmt(d.pct_ke_hoach, 'pct') + ' KPI'));
+  col.selectAll('text.s').data((d) => [d]).join('text').attr('class', 's').attr('text-anchor', 'middle')
+    .attr('x', (d) => x(d.thang) + x.bandwidth() / 2).attr('y', (d) => topY(d) - 0.5 * fs).style('font-weight', 600)
+    .style('fill', (d) => (d.trang_thai === 'Vượt KPI' ? OK : tv.INK2))
+    .text((d) => (d.trang_thai === 'Vượt KPI' ? 'Vượt +' + tv.short(d.chenh_lech) : d.trang_thai === 'Đang chạy' ? 'Đang chạy' : tv.short(d.tong)));
+  const tip = tvTip(el);
+  col.selectAll('rect.hit').data((d) => [d]).join('rect').attr('class', 'hit').attr('x', (d) => x(d.thang)).attr('width', x.bandwidth())
+    .attr('y', m.t).attr('height', ih).style('fill', 'transparent')
+    .on('mousemove', (ev, d) => tip.show(ev, 'Tháng ' + tv.fmt(d.thang, 'month'), ['Doanh thu: ' + tv.fmt(d.tong, 'vnd'),
+      'Vigame: ' + tv.fmt(d.vigame, 'vnd') + ' · Bảo hiểm: ' + tv.fmt(d.bao_hiem, 'vnd'), 'KPI: ' + (tv.fmt(d.ke_hoach, 'vnd') || 'chưa nhập') + (d.chi_garena ? ' · Vigame chỉ gồm thẻ Garena' : ''),
+      d.dang_chay ? 'Dự báo cả tháng: ' + tv.fmt(Math.round(d.du_bao), 'vnd') : 'Kết quả: ' + d.trang_thai]))
+    .on('mouseleave', () => tip.hide());
+});
+
+dash.draw('tblkpi', (tb) => {
+  const s = dash.data('kpi_dv');
+  if (s.status !== 'ok' || !s.data.length) { tb.replaceChildren(); return; }
+  const tr = d3.select(tb).selectAll('tr').data(s.data, (r) => r.dich_vu).join('tr').attr('data-key', (r) => r.dich_vu)
+    .attr('class', (r) => [r.dich_vu === 'tong' ? 'tong' : '', r.can_moi_ngay != null && r.binh_quan_ngay < r.can_moi_ngay ? 'cham' : ''].join(' '));
+  const money = (v) => (v == null ? 'Chưa nhập KPI' : tv.int(v) + ' ₫');
+  tr.each(function (r) {
+    const cells = [
+      [r.ten], [money(r.kpi)], [tv.int(r.dat) + ' ₫'], ['bar'],
+      [r.kpi == null ? '—' : (r.con_thieu > 0 ? tv.int(r.con_thieu) + ' ₫' : 'Đã đạt KPI'), r.con_thieu > 0 ? 'gap' : 'delta up'],
+      [r.can_moi_ngay == null ? '—' : tv.int(Math.round(r.can_moi_ngay)) + ' ₫'],
+      [tv.int(Math.round(r.binh_quan_ngay)) + ' ₫'],
+      [tv.int(Math.round(r.du_bao)) + ' ₫' + (r.pct_du_bao == null ? '' : ' (' + tv.fmt(r.pct_du_bao, 'pct') + ')'), r.pct_du_bao == null ? '' : r.pct_du_bao >= 1 ? 'delta up' : 'delta down']
+    ];
+    const td = d3.select(this).selectAll('td').data(cells).join('td').attr('class', (d) => (d[0] === 'bar' ? 'barc' : d[1] || ''));
+    td.filter((d) => d[0] !== 'bar').text((d) => d[0]);
+    td.filter((d) => d[0] === 'bar').each(function () {
+      const c = d3.select(this);
+      if (r.pct == null) { c.text('—'); return; }
+      let bar = c.select('.kbar');
+      if (bar.empty()) { c.text(''); bar = c.append('div').attr('class', 'kbar'); bar.append('i').style('width', '0%'); bar.append('u'); c.append('span'); }
+      const w = Math.min(1, r.pct) * 100;
+      const fill = bar.select('i').classed('done', r.pct >= 1);
+      (tv.reduce ? fill : fill.transition().duration(1400).ease(d3.easeCubicOut)).style('width', w + '%');
+      bar.select('u').style('left', 'calc(' + Math.min(100, (r.pct_du_bao || 0) * 100) + '% - 1px)').style('display', r.pct_du_bao == null ? 'none' : null);
+      c.select('span').text(tv.fmt(r.pct, 'pct'));
+    });
+  });
+});
+
+dash.draw('spark', (el) => {
+  const s = dash.data('ngay30');
+  if (s.status !== 'ok' || !s.data.length) { d3.select(el).selectAll('svg').remove(); return; }
+  const rows = s.data.slice(-14), W = Math.max(120, el.clientWidth), H = Math.max(30, el.clientHeight);
+  const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'none')
+    .attr('role', 'img').attr('aria-label', 'Đường doanh thu tổng 14 ngày gần nhất');
+  const x = d3.scalePoint().domain(rows.map((r) => r.ngay)).range([3, W - 3]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.tong) * 1.1 || 1]).range([H - 2, 4]);
+  if (svg.select('defs').empty()) {
+    const g = svg.append('defs').append('linearGradient').attr('id', 'spk').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
+    g.append('stop').attr('offset', 0).attr('stop-color', '#2f7df6').attr('stop-opacity', 0.45);
+    g.append('stop').attr('offset', 1).attr('stop-color', '#2f7df6').attr('stop-opacity', 0);
+  }
+  svg.selectAll('path.a').data([rows]).join('path').attr('class', 'a').attr('d', d3.area().x((d) => x(d.ngay)).y0(H).y1((d) => y(d.tong))).style('fill', 'url(#spk)');
+  svg.selectAll('path.l').data([rows]).join('path').attr('class', 'l').attr('d', d3.line().x((d) => x(d.ngay)).y((d) => y(d.tong)))
+    .style('fill', 'none').style('stroke', '#7fb0ff').style('stroke-width', 2);
+  const last = rows[rows.length - 1];
+  svg.selectAll('circle').data([last]).join('circle').attr('r', 3.5).attr('cx', (d) => x(d.ngay)).attr('cy', (d) => y(d.tong)).style('fill', '#ffffff');
+});
+
+dash.draw('split', (el) => {
+  const s = dash.data('kpi'), r = s.status === 'ok' && s.data && s.data[0];
+  const g = r ? r.vg_dt_garena : null, m = r ? r.vg_dt_imedia : null;
+  if (g == null && m == null) { el.replaceChildren(); return; }
+  const t = (g || 0) + (m || 0) || 1;
+  d3.select(el).selectAll('i').data([[g || 0, '#2f7df6'], [m || 0, '#27c2f0']]).join('i')
+    .style('width', (d) => (100 * d[0] / t) + '%').style('background', (d) => d[1]);
+});
+
+dash.draw('kpicards', (el) => {
+  const s = dash.data('kpi_dv');
+  if (s.status !== 'ok' || !s.data.length) { el.replaceChildren(); return; }
+  const vnd = (v) => (v == null ? '—' : tv.int(Math.round(v)) + ' ₫');
+  const card = d3.select(el).selectAll('div.kc').data(s.data, (r) => r.dich_vu).join((e) => {
+    const c = e.append('div').attr('class', 'kc');
+    const hd = c.append('div').attr('class', 'hd');
+    const nm = hd.append('div').attr('class', 'nm'); nm.append('span'); nm.append('small');
+    hd.append('div').attr('class', 'pc');
+    const b = c.append('div').attr('class', 'kbar'); b.append('i').style('width', '0%'); b.append('u');
+    const kv = c.append('div').attr('class', 'kv');
+    [['KPI', 'kpi'], ['Đã đạt', 'dat'], ['Còn thiếu', 'con_thieu'], ['Cần / ngày', 'can_moi_ngay']].forEach(([lb, f]) => {
+      const d = kv.append('div'); d.append('span').text(lb); d.append('b').attr('data-field', f).attr('data-source', 'kpi_dv');
+    });
+    return c;
+  }).attr('class', (r) => 'kc' + (r.dich_vu === 'tong' ? ' tong' : ''));
+  card.select('.nm span').text((r) => r.ten);
+  card.select('.nm small').text((r) => (r.pct_du_bao == null ? 'chưa nhập KPI' : 'dự báo cả tháng ' + tv.fmt(r.pct_du_bao, 'pct') + ' KPI'));
+  card.select('.pc').attr('class', (r) => 'pc ' + (r.pct == null ? 'na' : r.pct >= 1 ? 'ok' : (r.pct_du_bao || 0) >= 1 ? '' : 'warn'))
+    .attr('data-source', 'kpi_dv').attr('data-field', 'pct').attr('data-where', (r) => 'dich_vu=' + r.dich_vu)
+    .text((r) => (r.pct == null ? 'Chưa có KPI' : tv.fmt(r.pct, 'pct')));
+  const fill = card.select('.kbar i').classed('done', (r) => r.pct >= 1);
+  (tv.reduce ? fill : fill.transition().duration(1400).ease(d3.easeCubicOut)).style('width', (r) => Math.min(100, 100 * (r.pct || 0)) + '%');
+  card.select('.kbar u').style('display', (r) => (r.pct_du_bao == null ? 'none' : null))
+    .style('left', (r) => 'calc(' + Math.min(100, 100 * (r.pct_du_bao || 0)) + '% - 1px)');
+  card.each(function (r) {
+    d3.select(this).selectAll('.kv b').each(function () {
+      const b = d3.select(this), f = this.getAttribute('data-field'), v = r[f];
+      b.attr('data-where', 'dich_vu=' + r.dich_vu).classed('gap', f === 'con_thieu' && v > 0).classed('okv', f === 'con_thieu' && v === 0)
+        .text(f === 'con_thieu' && v === 0 ? 'Đã đạt' : r.kpi == null && f !== 'dat' ? '—' : vnd(v));
+    });
+  });
+});
+
+
+dash.draw('ch_khach', (el) => {
+  const s = tvStatus(el, 'khach_thang'); if (!s) return; tvClear(el);
+  const rows = s.data, fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const m = { t: 3.2 * fs, r: 10, b: 2.4 * fs, l: 4.5 * fs };
+  const { svg, W, H, iw, ih } = tvFrame(el, m);
+  svg.attr('role', 'img').attr('aria-label', 'Biểu đồ cột doanh thu thẻ Garena từng tháng, chia khách quay lại, khách mới, không định danh');
+  const x = d3.scaleBand().domain(rows.map((r) => r.thang)).range([m.l, W - m.r]).padding(0.38);
+  const y = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.tong_chia) || 1) * 1.08]).nice().range([H - m.b, m.t]);
+  svg.selectAll('g.grid').data([0]).join('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(''));
+  svg.selectAll('g.ya').data([0]).join('g').attr('class', 'axis ya').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(tv.short)).call((g) => g.select('.domain').remove());
+  svg.selectAll('g.xa').data([0]).join('g').attr('class', 'axis xa').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickFormat((d) => { const r = rows.find((z) => z.thang === d); return 'Tháng ' + tv.fmt(d, 'month') + (r && r.den_ngay ? ' (đến ' + tv.dm(tv.parse(r.den_ngay)) + ')' : ''); }).tickSizeOuter(0));
+  const first = !tvFirst.has(el) && !tv.reduce; tvFirst.add(el);
+  const parts = [['ql', (d) => 0, (d) => d.gmv_khach_quay_lai, '#2f7df6'], ['moi', (d) => d.gmv_khach_quay_lai, (d) => d.gmv_khach_quay_lai + d.gmv_khach_moi, '#7fb0ff'],
+    ['an', (d) => d.gmv_khach_quay_lai + d.gmv_khach_moi, (d) => d.tong_chia, '#4c6a9c']];
+  const col = svg.selectAll('g.col').data(rows, (r) => r.thang).join('g').attr('class', 'col');
+  parts.forEach(([cls, a, b, c], k) => {
+    const r = col.selectAll('rect.' + cls).data((d) => [d]).join('rect').attr('class', cls).attr('x', (d) => x(d.thang)).attr('width', x.bandwidth()).style('fill', c)
+      .attr('rx', k === 1 ? 5 : 0);
+    if (first) r.attr('y', y(0)).attr('height', 0).transition().delay((d) => rows.indexOf(d) * 110 + k * 250).duration(800).ease(d3.easeCubicOut)
+      .attr('y', (d) => y(b(d))).attr('height', (d) => Math.max(0, y(a(d)) - y(b(d))));
+    else r.attr('y', (d) => y(b(d))).attr('height', (d) => Math.max(0, y(a(d)) - y(b(d))));
+  });
+  col.selectAll('text.t').data((d) => [d]).join('text').attr('class', 't').attr('text-anchor', 'middle').attr('x', (d) => x(d.thang) + x.bandwidth() / 2)
+    .attr('y', (d) => y(d.tong_chia) - 1.5 * fs).style('fill', tv.INK).style('font-weight', 700).style('font-size', '1.05em').text((d) => tv.short(d.tong_chia));
+  col.selectAll('text.q').data((d) => [d]).join('text').attr('class', 'q').attr('text-anchor', 'middle').attr('x', (d) => x(d.thang) + x.bandwidth() / 2)
+    .attr('y', (d) => y(d.tong_chia) - 0.45 * fs).style('fill', '#9cc2ff').style('font-weight', 600)
+    .text((d) => (d.pct_quay_lai == null ? '' : 'quay lại ' + tv.fmt(d.pct_quay_lai, 'pct')));
+  const tip = tvTip(el);
+  col.selectAll('rect.hit').data((d) => [d]).join('rect').attr('class', 'hit').attr('x', (d) => x(d.thang)).attr('width', x.bandwidth())
+    .attr('y', m.t).attr('height', ih).style('fill', 'transparent')
+    .on('mousemove', (ev, d) => tip.show(ev, 'Tháng ' + tv.fmt(d.thang, 'month') + (d.den_ngay ? ' (đến ' + tv.fmt(d.den_ngay, 'date') + ')' : ''), [
+      'Doanh thu Garena đã chia khách: ' + tv.fmt(d.tong_chia, 'vnd'), 'Khách quay lại: ' + tv.fmt(d.gmv_khach_quay_lai, 'vnd') + ' · ' + tv.int(d.khach_quay_lai) + ' khách',
+      'Khách mới: ' + tv.fmt(d.gmv_khach_moi, 'vnd') + ' · ' + tv.int(d.khach_moi) + ' khách', 'Thanh toán thành công: ' + (tv.fmt(d.ty_le_tc, 'pct') || '—') + ' · giá trị đơn TB ' + (tv.fmt(Math.round(d.aov), 'vnd') || '—')]))
+    .on('mouseleave', () => tip.hide());
+});
+
+dash.draw('kspark', (el) => {
+  const s = dash.data('vg_khach');
+  if (s.status !== 'ok' || !s.data.length) { d3.select(el).selectAll('svg').remove(); return; }
+  const rows = s.data.filter((r) => r.dt).map((r) => ({ dt: r.dt, v: +r.khach_tich_luy || 0 })).sort((a, b) => (a.dt < b.dt ? -1 : 1));
+  const W = Math.max(160, el.clientWidth), H = Math.max(50, el.clientHeight), fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'none')
+    .attr('role', 'img').attr('aria-label', 'Đường tệp khách tích lũy theo tuần');
+  const x = d3.scalePoint().domain(rows.map((r) => r.dt)).range([4, W - 4]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) * 1.15 || 1]).range([H - 1.3 * fs, 4]);
+  if (svg.select('defs').empty()) {
+    const g = svg.append('defs').append('linearGradient').attr('id', 'ksp').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
+    g.append('stop').attr('offset', 0).attr('stop-color', '#27c2f0').attr('stop-opacity', 0.4);
+    g.append('stop').attr('offset', 1).attr('stop-color', '#27c2f0').attr('stop-opacity', 0);
+  }
+  svg.selectAll('path.a').data([rows]).join('path').attr('class', 'a').attr('d', d3.area().x((d) => x(d.dt)).y0(H - 1.3 * fs).y1((d) => y(d.v))).style('fill', 'url(#ksp)');
+  svg.selectAll('path.l').data([rows]).join('path').attr('class', 'l').attr('d', d3.line().x((d) => x(d.dt)).y((d) => y(d.v))).style('fill', 'none').style('stroke', '#27c2f0').style('stroke-width', 2);
+  const ends = [rows[0], rows[rows.length - 1]];
+  svg.selectAll('text.e').data(ends).join('text').attr('class', 'e').attr('x', (d, i) => (i ? W - 2 : 2)).attr('y', H - 2).attr('text-anchor', (d, i) => (i ? 'end' : 'start'))
+    .style('fill', tv.INK2).style('font-size', '.75em').text((d) => tv.dm(tv.parse(d.dt)) + ': ' + tv.int(d.v) + ' khách');
+  svg.selectAll('circle').data([rows[rows.length - 1]]).join('circle').attr('r', 3.5).attr('cx', (d) => x(d.dt)).attr('cy', (d) => y(d.v)).style('fill', '#ffffff');
+});
+
+dash.draw('tiers', (el) => {
+  const s = dash.data('tep_khach'), r = s.status === 'ok' && s.data && s.data[0];
+  if (!r) { el.replaceChildren(); return; }
+  const groups = [['Hạng khách', [['VIP Whale', 'vip_whale', '#f2b33d'], ['Loyal', 'loyal', '#2f7df6'], ['Potential', 'potential', '#7fb0ff'], ['New', 'new', '#4c6a9c']]],
+    ['Trạng thái', [['Active', 'active', '#3ad29f'], ['Cooling', 'cooling', '#f2b33d'], ['At risk', 'at_risk', '#ff6b6b'], ['Chưa mua lại', 'chua_mua_lai', '#4c6a9c']]]];
+  const t = r.khach_tich_luy || 1;
+  const g = d3.select(el).selectAll('div.tier').data(groups).join((e) => {
+    const d = e.append('div').attr('class', 'tier'); d.append('h4'); d.append('div').attr('class', 'tb'); d.append('div').attr('class', 'tl'); return d;
+  });
+  g.select('h4').text((d) => d[0]);
+  g.select('.tb').selectAll('i').data((d) => d[1]).join('i').style('background', (d) => d[2]).style('width', (d) => (100 * (r[d[1]] || 0) / t) + '%');
+  const it = g.select('.tl').selectAll('div').data((d) => d[1]).join((e) => { const d = e.append('div'); d.append('span'); d.append('b'); return d; })
+    .style('--c', (d) => d[2]);
+  it.select('span').text((d) => d[0]);
+  it.select('b').attr('data-source', 'tep_khach').attr('data-field', (d) => d[1]).attr('data-row', '0').text((d) => tv.int(r[d[1]] || 0));
+});
+
+const tvChip = (t) => (t === 'Vượt KPI' ? 'chip ok' : t === 'Đang chạy' ? 'chip run' : t === 'Chưa đạt' ? 'chip no' : 'chip na');
+dash.draw('tblthang', (tb) => {
+  const s = dash.data('thang');
+  if (s.status !== 'ok' || !s.data.length) { tb.replaceChildren(); return; }
+  const tr = d3.select(tb).selectAll('tr').data(s.data.slice().reverse(), (r) => r.thang).join('tr').attr('data-key', (r) => r.thang);
+  tr.order();
+  tr.selectAll('td').data((r) => [[tv.fmt(r.thang, 'month')], [tv.int(r.tong)], [r.ke_hoach == null ? '—' : tv.int(r.ke_hoach)],
+    [tv.fmt(r.pct_ke_hoach, 'pct') || '—'], [r.trang_thai, tvChip(r.trang_thai)]]).join('td')
+    .each(function (d) {
+      const td = d3.select(this);
+      if (d[1]) { td.text(''); td.selectAll('span').data([d]).join('span').attr('class', d[1]).text(d[0]); } else td.text(d[0]);
+    });
+});
+
+dash.draw('chips', (el) => {
+  const s = dash.data('thang');
+  if (s.status !== 'ok') { el.replaceChildren(); return; }
+  d3.select(el).selectAll('span').data(s.data.filter((r) => r.ke_hoach), (r) => r.thang).join('span')
+    .attr('class', (r) => tvChip(r.trang_thai)).text((r) => 'T' + tv.fmt(r.thang, 'month').replace(/\/\d{4}$/, '') + ' · ' + (tv.fmt(r.pct_ke_hoach, 'pct') || '—'));
+});
+
+dash.draw('ticker', (el) => {
+  const s = dash.data('kpi'), r = s.status === 'ok' && s.data && s.data[0];
+  if (!r) { el.textContent = '—'; return; }
+  const items = [
+    ['Tổng doanh thu ' + tv.fmt(r.ngay, 'date') + ': ', tv.fmt(r.tong_hq, 'vnd')],
+    ['Vigame: ', tv.fmt(r.vg_hq, 'vnd') + ' · ' + tv.int(r.vg_don) + ' đơn'],
+    ['Bảo hiểm: ', tv.fmt(r.bh_hq, 'vnd') + ' · ' + tv.int(r.bh_gd) + ' giao dịch'],
+    ['Lũy kế tháng ' + tv.fmt(r.thang, 'month') + ': ', tv.fmt(r.mtd, 'vnd')],
+    ['Đạt KPI tháng: ', tv.fmt(r.pct_ke_hoach, 'pct') || 'chưa nhập KPI'],
+    ...(() => { const t = dash.data('thanh_tich'); const w = t.status === 'ok' && t.data && t.data[0]; return w && w.chuoi > 0 ? [['Thành tích: ', 'Vượt KPI ' + w.chuoi + ' tháng liên tiếp']] : []; })(),
+    ['Còn thiếu để đạt KPI: ', tv.fmt(r.con_thieu, 'vnd') || '—'],
+    ['Cần mỗi ngày: ', tv.fmt(Math.round(r.can_moi_ngay), 'vnd') || '—'],
+    ['Dự báo cuối tháng: ', tv.fmt(Math.round(r.du_bao), 'vnd')],
+    ['Cùng thứ tuần trước: ', tv.fmt(r.pct_tuan_truoc, 'delta') || '—'],
+    ['Bảo hiểm tháng ' + tv.fmt(r.bh_thang, 'month') + ': ', tv.fmt(r.bh_dt_thang, 'vnd') + ' · ' + tv.int(r.bh_gd_mtd) + ' đơn']
+  ];
+  el.replaceChildren(...items.map(([a, b]) => { const sp = document.createElement('span'); sp.append(a); const bb = document.createElement('b'); bb.textContent = b; sp.append(bb); return sp; }));
+});
+
+dash.draw('clock', {
+  mount: (el) => { const f = () => { el.textContent = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); }; f(); return setInterval(f, 1000); },
+  update: () => {}, unmount: (el, id) => clearInterval(id)
+});
+dash.draw('clockdate', {
+  mount: (el) => { const f = () => { el.textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }); }; f(); return setInterval(f, 60000); },
+  update: () => {}, unmount: (el, id) => clearInterval(id)
+});
+</script>
+
+<script>
+/* ===== Sample banner, rotation, fullscreen (listens + sets class/hidden only) ===== */
+dash.onData(() => {
+  const s = dash.data('kpi'), r = s.status === 'ok' && s.data && s.data[0];
+  document.querySelectorAll('#tv-sample').forEach((b) => { b.hidden = !(r && r.co_mau); });
+  const t = dash.data('thanh_tich'), w = t.status === 'ok' && t.data && t.data[0];
+  document.querySelectorAll('#thanh-tich').forEach((b) => { b.hidden = !(w && w.chuoi > 0); });
+});
+(() => {
+  const ROT = 20000;
+  let i = 0, timer = null, paused = false;
+  const dots = () => [...document.querySelectorAll('.tv-dot')];
+  const slides = () => [...document.querySelectorAll('.slide')];
+  const show = (k) => {
+    const ss = slides(); if (!ss.length) return;
+    i = (k + ss.length) % ss.length;
+    ss.forEach((s, j) => s.classList.toggle('on', j === i));
+    dots().forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.remove('run'); });
+    const d = dots()[i]; if (d && !paused) { void d.offsetWidth; d.classList.add('run'); }
+  };
+  const start = () => { clearInterval(timer); if (!paused) timer = setInterval(() => show(i + 1), ROT); };
+  document.querySelectorAll('.tv').forEach((t) => t.style.setProperty('--rot', ROT / 1000 + 's'));
+  dots().forEach((d) => d.addEventListener('click', () => { show(+d.dataset.slide); start(); }));
+  document.querySelectorAll('#tv-pause').forEach((b) => b.addEventListener('click', () => {
+    paused = !paused; b.setAttribute('aria-pressed', String(paused)); b.classList.toggle('on', paused);
+    show(i); start();
+  }));
+  document.querySelectorAll('#tv-full').forEach((b) => b.addEventListener('click', () => {
+    const el = document.getElementById('tv');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  }));
+  show(0); start();
+})();
+</script>

@@ -1,0 +1,3232 @@
+{
+ "_cap_nhat": "Vigame chốt đến 20/12/2026, 21/12 tạm tính (18:45); bảo hiểm chốt đến 20/12/2026, 21/12 tạm tính",
+ "bh_ngay": [
+  {
+   "click": 67433,
+   "delivered": 232895,
+   "doanh_thu": 2112000,
+   "giao_dich": 26,
+   "loi_gcn": 2,
+   "luot_qr": 47,
+   "ngay": "2026-11-01",
+   "sms": 290000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 5367,
+   "delivered": 132332,
+   "doanh_thu": 390500,
+   "giao_dich": 6,
+   "loi_gcn": 1,
+   "luot_qr": 11,
+   "ngay": "2026-11-02",
+   "sms": 250000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 473,
+   "delivered": 222429,
+   "doanh_thu": 1484500,
+   "giao_dich": 16,
+   "loi_gcn": 0,
+   "luot_qr": 20,
+   "ngay": "2026-11-03",
+   "sms": 310000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 473,
+   "delivered": 215948,
+   "doanh_thu": 2280500,
+   "giao_dich": 27,
+   "loi_gcn": 1,
+   "luot_qr": 55,
+   "ngay": "2026-11-04",
+   "sms": 300000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 1
+  },
+  {
+   "click": 544,
+   "delivered": 288153,
+   "doanh_thu": 2769500,
+   "giao_dich": 23,
+   "loi_gcn": 4,
+   "luot_qr": 60,
+   "ngay": "2026-11-05",
+   "sms": 300000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 594,
+   "delivered": 161487,
+   "doanh_thu": 2811500,
+   "giao_dich": 36,
+   "loi_gcn": 0,
+   "luot_qr": 94,
+   "ngay": "2026-11-06",
+   "sms": 260000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 560,
+   "delivered": 263898,
+   "doanh_thu": 2321000,
+   "giao_dich": 29,
+   "loi_gcn": 0,
+   "luot_qr": 45,
+   "ngay": "2026-11-07",
+   "sms": 360000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 600,
+   "delivered": 288153,
+   "doanh_thu": 2678500,
+   "giao_dich": 31,
+   "loi_gcn": 0,
+   "luot_qr": 40,
+   "ngay": "2026-11-08",
+   "sms": 360000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 1
+  },
+  {
+   "click": 506,
+   "delivered": 161487,
+   "doanh_thu": 1647000,
+   "giao_dich": 21,
+   "loi_gcn": 0,
+   "luot_qr": 32,
+   "ngay": "2026-11-09",
+   "sms": 260000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 504,
+   "delivered": 196704,
+   "doanh_thu": 2615000,
+   "giao_dich": 31,
+   "loi_gcn": 0,
+   "luot_qr": 35,
+   "ngay": "2026-11-10",
+   "sms": 260000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 392,
+   "delivered": 112838,
+   "doanh_thu": 1065000,
+   "giao_dich": 13,
+   "loi_gcn": 0,
+   "luot_qr": 34,
+   "ngay": "2026-11-11",
+   "sms": 210000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1256,
+   "delivered": 208051,
+   "doanh_thu": 2354000,
+   "giao_dich": 30,
+   "loi_gcn": 0,
+   "luot_qr": 45,
+   "ngay": "2026-11-12",
+   "sms": 360000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 2023,
+   "delivered": 193327,
+   "doanh_thu": 1470000,
+   "giao_dich": 19,
+   "loi_gcn": 0,
+   "luot_qr": 21,
+   "ngay": "2026-11-13",
+   "sms": 240000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 842,
+   "delivered": 193385,
+   "doanh_thu": 1123000,
+   "giao_dich": 14,
+   "loi_gcn": 0,
+   "luot_qr": 15,
+   "ngay": "2026-11-14",
+   "sms": 240000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 801,
+   "delivered": 182259,
+   "doanh_thu": 2101000,
+   "giao_dich": 27,
+   "loi_gcn": 0,
+   "luot_qr": 32,
+   "ngay": "2026-11-15",
+   "sms": 240000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 536,
+   "delivered": 0,
+   "doanh_thu": 786500,
+   "giao_dich": 8,
+   "loi_gcn": 0,
+   "luot_qr": 12,
+   "ngay": "2026-11-16",
+   "sms": 0,
+   "tap_ban": "Tạm dừng TT",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 370,
+   "delivered": 0,
+   "doanh_thu": 198000,
+   "giao_dich": 2,
+   "loi_gcn": 0,
+   "luot_qr": 4,
+   "ngay": "2026-11-17",
+   "sms": 0,
+   "tap_ban": "Tạm dừng TT",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 357,
+   "delivered": 0,
+   "doanh_thu": 330000,
+   "giao_dich": 3,
+   "loi_gcn": 0,
+   "luot_qr": 3,
+   "ngay": "2026-11-18",
+   "sms": 0,
+   "tap_ban": "Tạm dừng TT",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 565,
+   "delivered": 0,
+   "doanh_thu": 126500,
+   "giao_dich": 2,
+   "loi_gcn": 0,
+   "luot_qr": 4,
+   "ngay": "2026-11-19",
+   "sms": 0,
+   "tap_ban": "Tạm dừng TT",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 953,
+   "delivered": 23937,
+   "doanh_thu": 142000,
+   "giao_dich": 2,
+   "loi_gcn": 0,
+   "luot_qr": 3,
+   "ngay": "2026-11-20",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1001,
+   "delivered": 24071,
+   "doanh_thu": 66000,
+   "giao_dich": 1,
+   "loi_gcn": 0,
+   "luot_qr": 1,
+   "ngay": "2026-11-21",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1465,
+   "delivered": 24276,
+   "doanh_thu": 267500,
+   "giao_dich": 3,
+   "loi_gcn": 0,
+   "luot_qr": 4,
+   "ngay": "2026-11-22",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 730,
+   "delivered": 0,
+   "doanh_thu": 132000,
+   "giao_dich": 1,
+   "loi_gcn": 1,
+   "luot_qr": 2,
+   "ngay": "2026-11-23",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1483,
+   "delivered": 0,
+   "doanh_thu": 66000,
+   "giao_dich": 1,
+   "loi_gcn": 0,
+   "luot_qr": 1,
+   "ngay": "2026-11-24",
+   "sms": 0,
+   "tap_ban": "Tạm dừng TT",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 709,
+   "delivered": 0,
+   "doanh_thu": 0,
+   "giao_dich": 0,
+   "loi_gcn": 0,
+   "luot_qr": 83,
+   "ngay": "2026-11-25",
+   "sms": 0,
+   "tap_ban": "Tạm dừng TT",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 528,
+   "delivered": 24242,
+   "doanh_thu": 66000,
+   "giao_dich": 1,
+   "loi_gcn": 0,
+   "luot_qr": 2,
+   "ngay": "2026-11-26",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 401,
+   "delivered": 23965,
+   "doanh_thu": 344500,
+   "giao_dich": 3,
+   "loi_gcn": 0,
+   "luot_qr": 10,
+   "ngay": "2026-11-27",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 689,
+   "delivered": 22746,
+   "doanh_thu": 198000,
+   "giao_dich": 2,
+   "loi_gcn": 0,
+   "luot_qr": 3,
+   "ngay": "2026-11-28",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1084,
+   "delivered": 16856,
+   "doanh_thu": 241500,
+   "giao_dich": 1,
+   "loi_gcn": 0,
+   "luot_qr": 2,
+   "ngay": "2026-11-29",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 791,
+   "delivered": 17120,
+   "doanh_thu": 313500,
+   "giao_dich": 3,
+   "loi_gcn": 0,
+   "luot_qr": 5,
+   "ngay": "2026-11-30",
+   "sms": 30000,
+   "tap_ban": "Thuê bao Big Data",
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1419,
+   "delivered": 188831,
+   "doanh_thu": 1177000,
+   "giao_dich": 18,
+   "loi_gcn": 0,
+   "luot_qr": 27,
+   "ngay": "2026-12-01",
+   "sms": 300000,
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1026,
+   "delivered": 240750,
+   "doanh_thu": 2113500,
+   "giao_dich": 26,
+   "loi_gcn": 0,
+   "luot_qr": 32,
+   "ngay": "2026-12-02",
+   "sms": 300000,
+   "tt_that_bai": 0
+  },
+  {
+   "click": 1025,
+   "delivered": 288982,
+   "doanh_thu": 2089000,
+   "giao_dich": 28,
+   "loi_gcn": 0,
+   "luot_qr": 272,
+   "ngay": "2026-12-03",
+   "sms": 360000,
+   "tt_that_bai": 0
+  },
+  {
+   "doanh_thu": 2330000,
+   "giao_dich": 25,
+   "ngay": "2026-12-04"
+  },
+  {
+   "doanh_thu": 2343000,
+   "giao_dich": 29,
+   "ngay": "2026-12-05"
+  },
+  {
+   "doanh_thu": 1903000,
+   "giao_dich": 25,
+   "ngay": "2026-12-06"
+  },
+  {
+   "doanh_thu": 2379500,
+   "giao_dich": 31,
+   "ngay": "2026-12-07"
+  },
+  {
+   "doanh_thu": 1895500,
+   "giao_dich": 27,
+   "ngay": "2026-12-08"
+  },
+  {
+   "doanh_thu": 4192500,
+   "giao_dich": 59,
+   "ngay": "2026-12-09"
+  },
+  {
+   "doanh_thu": 3288500,
+   "giao_dich": 42,
+   "ngay": "2026-12-10"
+  },
+  {
+   "doanh_thu": 1545500,
+   "giao_dich": 20,
+   "ngay": "2026-12-11"
+  },
+  {
+   "doanh_thu": 874000,
+   "giao_dich": 10,
+   "ngay": "2026-12-12"
+  },
+  {
+   "doanh_thu": 1490500,
+   "giao_dich": 23,
+   "ngay": "2026-12-13"
+  },
+  {
+   "doanh_thu": 3796500,
+   "giao_dich": 49,
+   "ngay": "2026-12-14"
+  },
+  {
+   "doanh_thu": 4422000,
+   "giao_dich": 60,
+   "ngay": "2026-12-15"
+  },
+  {
+   "doanh_thu": 4891000,
+   "giao_dich": 59,
+   "ngay": "2026-12-16"
+  },
+  {
+   "doanh_thu": 3138500,
+   "giao_dich": 39,
+   "ngay": "2026-12-17"
+  },
+  {
+   "doanh_thu": 3023000,
+   "giao_dich": 38,
+   "ngay": "2026-12-18"
+  },
+  {
+   "doanh_thu": 2992000,
+   "giao_dich": 44,
+   "ngay": "2026-12-19"
+  },
+  {
+   "doanh_thu": 2820500,
+   "giao_dich": 38,
+   "ngay": "2026-12-20"
+  },
+  {
+   "doanh_thu": 60500,
+   "giao_dich": 1,
+   "ngay": "2026-12-21",
+   "tam_tinh": true
+  }
+ ],
+ "ke_hoach": [
+  {
+   "dich_vu": "vigame",
+   "doanh_thu": 150000000,
+   "thang": "2026-10"
+  },
+  {
+   "dich_vu": "vigame",
+   "doanh_thu": 350000000,
+   "thang": "2026-11"
+  },
+  {
+   "dich_vu": "bao_hiem",
+   "doanh_thu": 15000000,
+   "thang": "2026-11"
+  },
+  {
+   "dich_vu": "vigame",
+   "doanh_thu": 600000000,
+   "thang": "2026-12"
+  },
+  {
+   "dich_vu": "bao_hiem",
+   "doanh_thu": 100000000,
+   "thang": "2026-12"
+  }
+ ],
+ "luy_ke_goc": [
+  {
+   "den_thang": "2026-11",
+   "dich_vu": "vigame",
+   "goc": 882860050,
+   "ten": "Thẻ game Vigame"
+  },
+  {
+   "den_thang": "2026-11",
+   "dich_vu": "bao_hiem",
+   "goc": 34525000,
+   "ten": "Bảo hiểm TNDS"
+  },
+  {
+   "den_ngay": "2026-12-21",
+   "dich_vu": "khao_sat",
+   "goc": 503595000,
+   "ten": "Khảo sát"
+  }
+ ],
+ "vg_khach": [
+  {
+   "active": 22,
+   "at_risk": 18,
+   "chua_mua_lai": 106,
+   "cooling": 24,
+   "dt": "2026-09-13",
+   "khach_tich_luy": 170,
+   "loyal": 15,
+   "new": 105,
+   "potential": 43,
+   "vip_whale": 7
+  },
+  {
+   "active": 58,
+   "at_risk": 28,
+   "chua_mua_lai": 168,
+   "cooling": 20,
+   "dt": "2026-09-20",
+   "khach_tich_luy": 274,
+   "loyal": 24,
+   "new": 167,
+   "potential": 75,
+   "vip_whale": 8
+  },
+  {
+   "active": 125,
+   "at_risk": 35,
+   "chua_mua_lai": 291,
+   "cooling": 36,
+   "dt": "2026-09-27",
+   "khach_tich_luy": 487,
+   "loyal": 52,
+   "new": 290,
+   "potential": 133,
+   "vip_whale": 12
+  },
+  {
+   "active": 123,
+   "at_risk": 42,
+   "chua_mua_lai": 439,
+   "cooling": 81,
+   "dt": "2026-10-04",
+   "khach_tich_luy": 685,
+   "loyal": 67,
+   "new": 438,
+   "potential": 163,
+   "vip_whale": 17
+  },
+  {
+   "active": 172,
+   "at_risk": 64,
+   "chua_mua_lai": 555,
+   "cooling": 103,
+   "dt": "2026-10-11",
+   "khach_tich_luy": 894,
+   "loyal": 94,
+   "new": 553,
+   "potential": 219,
+   "vip_whale": 28
+  },
+  {
+   "active": 150,
+   "at_risk": 97,
+   "chua_mua_lai": 634,
+   "cooling": 149,
+   "dt": "2026-10-18",
+   "khach_tich_luy": 1030,
+   "loyal": 117,
+   "new": 630,
+   "potential": 244,
+   "vip_whale": 39
+  },
+  {
+   "active": 181,
+   "at_risk": 139,
+   "chua_mua_lai": 779,
+   "cooling": 172,
+   "dt": "2026-10-25",
+   "khach_tich_luy": 1271,
+   "loyal": 143,
+   "new": 773,
+   "potential": 306,
+   "vip_whale": 49
+  },
+  {
+   "active": 314,
+   "at_risk": 213,
+   "chua_mua_lai": 882,
+   "cooling": 140,
+   "dt": "2026-11-01",
+   "khach_tich_luy": 1549,
+   "loyal": 224,
+   "new": 869,
+   "potential": 393,
+   "vip_whale": 63
+  },
+  {
+   "active": 357,
+   "at_risk": 251,
+   "chua_mua_lai": 1044,
+   "cooling": 191,
+   "dt": "2026-11-08",
+   "khach_tich_luy": 1843,
+   "loyal": 276,
+   "new": 1027,
+   "potential": 451,
+   "vip_whale": 89
+  },
+  {
+   "active": 232,
+   "at_risk": 296,
+   "chua_mua_lai": 1114,
+   "cooling": 343,
+   "dt": "2026-11-15",
+   "khach_tich_luy": 1985,
+   "loyal": 296,
+   "new": 1096,
+   "potential": 478,
+   "vip_whale": 115
+  },
+  {
+   "active": 211,
+   "at_risk": 379,
+   "chua_mua_lai": 1215,
+   "cooling": 360,
+   "dt": "2026-11-22",
+   "khach_tich_luy": 2165,
+   "loyal": 313,
+   "new": 1197,
+   "potential": 525,
+   "vip_whale": 130
+  },
+  {
+   "active": 287,
+   "at_risk": 552,
+   "chua_mua_lai": 1403,
+   "cooling": 230,
+   "dt": "2026-11-29",
+   "khach_tich_luy": 2472,
+   "loyal": 358,
+   "new": 1385,
+   "potential": 584,
+   "vip_whale": 145
+  },
+  {
+   "active": 373,
+   "at_risk": 561,
+   "chua_mua_lai": 1495,
+   "cooling": 212,
+   "dt": "2026-12-02",
+   "khach_tich_luy": 2641,
+   "loyal": 383,
+   "new": 1477,
+   "potential": 626,
+   "vip_whale": 155
+  },
+  {
+   "active": 382,
+   "at_risk": 570,
+   "chua_mua_lai": 1520,
+   "cooling": 203,
+   "dt": "2026-12-03",
+   "khach_tich_luy": 2675,
+   "loyal": 385,
+   "new": 1502,
+   "potential": 628,
+   "vip_whale": 160
+  },
+  {
+   "active": 417,
+   "at_risk": 604,
+   "chua_mua_lai": 1613,
+   "cooling": 226,
+   "dt": "2026-12-07",
+   "khach_tich_luy": 2860,
+   "loyal": 417,
+   "new": 1593,
+   "potential": 672,
+   "vip_whale": 178
+  }
+ ],
+ "vg_khach_lo": [
+  {
+   "den_ngay": "2026-12-20",
+   "doanh_thu": 543200000,
+   "don": 58,
+   "khach": 12,
+   "nhom": "don_10_the",
+   "so_the": 580,
+   "thang": "2026-12"
+  },
+  {
+   "den_ngay": "2026-12-20",
+   "doanh_thu": 37248000,
+   "don": 11,
+   "khach": 4,
+   "nhom": "don_khac_khach_lo",
+   "so_the": 44,
+   "thang": "2026-12"
+  },
+  {
+   "den_ngay": "2026-12-20",
+   "doanh_thu": 319450100,
+   "don": 2244,
+   "khach": 1226,
+   "nhom": "khach_le",
+   "so_the": 2417,
+   "thang": "2026-12"
+  },
+  {
+   "den_ngay": "2026-12-20",
+   "doanh_thu": 262967000,
+   "khach": 1,
+   "nhom": "khach_lon_nhat",
+   "thang": "2026-12"
+  }
+ ],
+ "vg_khach_lo_ngay": [
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 15655800,
+   "dt_tc": 15655800,
+   "ngay": "2026-12-01"
+  },
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 291000,
+   "dt_khach_le": 20748300,
+   "dt_tc": 21039300,
+   "ngay": "2026-12-02"
+  },
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 14841000,
+   "dt_tc": 14841000,
+   "ngay": "2026-12-03"
+  },
+  {
+   "don_10_the": 2,
+   "dt_don_10_the": 9700000,
+   "dt_don_khac_khach_10_the": 3007000,
+   "dt_khach_le": 29817800,
+   "dt_tc": 42524800,
+   "ngay": "2026-12-04"
+  },
+  {
+   "don_10_the": 11,
+   "dt_don_10_the": 106700000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 27960250,
+   "dt_tc": 134660250,
+   "ngay": "2026-12-05"
+  },
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 16742200,
+   "dt_tc": 16742200,
+   "ngay": "2026-12-06"
+  },
+  {
+   "don_10_the": 2,
+   "dt_don_10_the": 19400000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 17382400,
+   "dt_tc": 36782400,
+   "ngay": "2026-12-07"
+  },
+  {
+   "don_10_the": 2,
+   "dt_don_10_the": 19400000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 19851050,
+   "dt_tc": 39251050,
+   "ngay": "2026-12-08"
+  },
+  {
+   "don_10_the": 3,
+   "dt_don_10_the": 29100000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 8526300,
+   "dt_tc": 37626300,
+   "ngay": "2026-12-09"
+  },
+  {
+   "don_10_the": 10,
+   "dt_don_10_the": 97000000,
+   "dt_don_khac_khach_10_the": 32010000,
+   "dt_khach_le": 14637300,
+   "dt_tc": 143647300,
+   "ngay": "2026-12-10"
+  },
+  {
+   "don_10_the": 4,
+   "dt_don_10_the": 38800000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 26228800,
+   "dt_tc": 65028800,
+   "ngay": "2026-12-11"
+  },
+  {
+   "don_10_the": 1,
+   "dt_don_10_the": 9700000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 13361750,
+   "dt_tc": 23061750,
+   "ngay": "2026-12-12"
+  },
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 8380800,
+   "dt_tc": 8380800,
+   "ngay": "2026-12-13"
+  },
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 5703600,
+   "dt_tc": 5703600,
+   "ngay": "2026-12-14"
+  },
+  {
+   "don_10_the": 10,
+   "dt_don_10_the": 97000000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 6625100,
+   "dt_tc": 103625100,
+   "ngay": "2026-12-15"
+  },
+  {
+   "don_10_the": 10,
+   "dt_don_10_the": 97000000,
+   "dt_don_khac_khach_10_the": 1940000,
+   "dt_khach_le": 15165950,
+   "dt_tc": 114105950,
+   "ngay": "2026-12-16"
+  },
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 26514950,
+   "dt_tc": 26514950,
+   "ngay": "2026-12-17"
+  },
+  {
+   "don_10_the": 2,
+   "dt_don_10_the": 9700000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 18953800,
+   "dt_tc": 28653800,
+   "ngay": "2026-12-18"
+  },
+  {
+   "don_10_the": 1,
+   "dt_don_10_the": 9700000,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 6799700,
+   "dt_tc": 16499700,
+   "ngay": "2026-12-19"
+  },
+  {
+   "don_10_the": 0,
+   "dt_don_10_the": 0,
+   "dt_don_khac_khach_10_the": 0,
+   "dt_khach_le": 5553250,
+   "dt_tc": 5553250,
+   "ngay": "2026-12-20"
+  }
+ ],
+ "vg_ngay": [
+  {
+   "doanh_thu": 18885900,
+   "don_garena": 114,
+   "don_imedia": 3,
+   "don_khong_tc": 165,
+   "don_tc": 117,
+   "dt_garena": 18594900,
+   "dt_imedia": 291000,
+   "ngay": "2026-11-26"
+  },
+  {
+   "doanh_thu": 23842600,
+   "don_garena": 186,
+   "don_imedia": 2,
+   "don_khong_tc": 215,
+   "don_tc": 188,
+   "dt_garena": 23823200,
+   "dt_imedia": 19400,
+   "ngay": "2026-11-27"
+  },
+  {
+   "doanh_thu": 15282350,
+   "don_garena": 115,
+   "don_imedia": 4,
+   "don_khong_tc": 122,
+   "don_tc": 119,
+   "dt_garena": 14894350,
+   "dt_imedia": 388000,
+   "ngay": "2026-11-28"
+  },
+  {
+   "doanh_thu": 11984350,
+   "don_garena": 115,
+   "don_imedia": 3,
+   "don_khong_tc": 75,
+   "don_tc": 118,
+   "dt_garena": 11906750,
+   "dt_imedia": 77600,
+   "ngay": "2026-11-29"
+  },
+  {
+   "doanh_thu": 21165400,
+   "don_garena": 167,
+   "don_imedia": 1,
+   "don_khong_tc": 116,
+   "don_tc": 168,
+   "dt_garena": 21116900,
+   "dt_imedia": 48500,
+   "ngay": "2026-11-30"
+  },
+  {
+   "doanh_thu": 15655800,
+   "don_garena": 218,
+   "don_imedia": 5,
+   "don_khong_tc": 205,
+   "don_tc": 223,
+   "dt_garena": 15587900,
+   "dt_imedia": 67900,
+   "ngay": "2026-12-01"
+  },
+  {
+   "doanh_thu": 21039300,
+   "don_garena": 188,
+   "don_imedia": 5,
+   "don_khong_tc": 130,
+   "don_tc": 193,
+   "dt_garena": 19681300,
+   "dt_imedia": 1358000,
+   "ngay": "2026-12-02"
+  },
+  {
+   "doanh_thu": 14841000,
+   "don_garena": 107,
+   "don_imedia": 6,
+   "don_khong_tc": 125,
+   "don_tc": 113,
+   "dt_garena": 14035900,
+   "dt_imedia": 805100,
+   "ngay": "2026-12-03"
+  },
+  {
+   "doanh_thu": 42524800,
+   "don_garena": 184,
+   "don_imedia": 12,
+   "don_khong_tc": 168,
+   "don_tc": 196,
+   "dt_garena": 41816700,
+   "dt_imedia": 708100,
+   "ngay": "2026-12-04"
+  },
+  {
+   "doanh_thu": 124960250,
+   "don_garena": 125,
+   "don_imedia": 19,
+   "don_khong_tc": 130,
+   "don_tc": 144,
+   "dt_garena": 26020250,
+   "dt_imedia": 98940000,
+   "ngay": "2026-12-05"
+  },
+  {
+   "doanh_thu": 26442200,
+   "don_garena": 122,
+   "don_imedia": 5,
+   "don_khong_tc": 101,
+   "don_tc": 127,
+   "dt_garena": 15481200,
+   "dt_imedia": 10961000,
+   "ngay": "2026-12-06"
+  },
+  {
+   "doanh_thu": 36782400,
+   "don_garena": 100,
+   "don_imedia": 5,
+   "don_tc": 105,
+   "dt_garena": 17266000,
+   "dt_imedia": 19516400,
+   "ngay": "2026-12-07"
+  },
+  {
+   "doanh_thu": 39251050,
+   "don_garena": 106,
+   "don_imedia": 15,
+   "don_tc": 121,
+   "dt_garena": 12653650,
+   "dt_imedia": 26597400,
+   "ngay": "2026-12-08"
+  },
+  {
+   "ngay": "2026-12-09",
+   "doanh_thu": 37626300,
+   "dt_garena": 8380800,
+   "dt_imedia": 29245500,
+   "so_the": 119,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261209_080002.xlsx",
+   "don_tc": 84,
+   "don_garena": 79,
+   "don_imedia": 5
+  },
+  {
+   "ngay": "2026-12-10",
+   "doanh_thu": 143647300,
+   "dt_garena": 14394800,
+   "dt_imedia": 129252500,
+   "so_the": 269,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261210_080003.xlsx",
+   "don_tc": 141,
+   "don_garena": 125,
+   "don_imedia": 16
+  },
+  {
+   "ngay": "2026-12-11",
+   "doanh_thu": 65028800,
+   "dt_garena": 15752800,
+   "dt_imedia": 49276000,
+   "so_the": 173,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261211_080002.xlsx",
+   "don_tc": 121,
+   "don_garena": 105,
+   "don_imedia": 16
+  },
+  {
+   "ngay": "2026-12-12",
+   "doanh_thu": 23061750,
+   "dt_garena": 13148350,
+   "dt_imedia": 9913400,
+   "so_the": 129,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261212_080004.xlsx",
+   "don_tc": 100,
+   "don_garena": 96,
+   "don_imedia": 4
+  },
+  {
+   "ngay": "2026-12-13",
+   "doanh_thu": 8380800,
+   "dt_garena": 7362300,
+   "dt_imedia": 1018500,
+   "so_the": 76,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261213_080004.xlsx",
+   "don_tc": 68,
+   "don_garena": 66,
+   "don_imedia": 2
+  },
+  {
+   "ngay": "2026-12-14",
+   "doanh_thu": 5703600,
+   "dt_garena": 5364100,
+   "dt_imedia": 339500,
+   "so_the": 72,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261214_080002.xlsx",
+   "don_tc": 66,
+   "don_garena": 60,
+   "don_imedia": 6
+  },
+  {
+   "ngay": "2026-12-15",
+   "doanh_thu": 103625100,
+   "dt_garena": 6111000,
+   "dt_imedia": 97514100,
+   "so_the": 160,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261215_080002.xlsx",
+   "don_tc": 69,
+   "don_garena": 55,
+   "don_imedia": 14
+  },
+  {
+   "ngay": "2026-12-16",
+   "doanh_thu": 114105950,
+   "dt_garena": 10403250,
+   "dt_imedia": 103702700,
+   "so_the": 192,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261216_080004.xlsx",
+   "don_tc": 92,
+   "don_garena": 73,
+   "don_imedia": 19
+  },
+  {
+   "ngay": "2026-12-17",
+   "doanh_thu": 26514950,
+   "dt_garena": 15592750,
+   "dt_imedia": 10922200,
+   "so_the": 109,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261217_080001.xlsx",
+   "don_tc": 88,
+   "don_garena": 75,
+   "don_imedia": 13
+  },
+  {
+   "ngay": "2026-12-18",
+   "doanh_thu": 28653800,
+   "dt_garena": 26985400,
+   "dt_imedia": 1668400,
+   "so_the": 177,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261218_080001.xlsx",
+   "don_tc": 143,
+   "don_garena": 134,
+   "don_imedia": 9
+  },
+  {
+   "ngay": "2026-12-19",
+   "doanh_thu": 5829700,
+   "dt_garena": 5713300,
+   "dt_imedia": 116400,
+   "so_the": 61,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261219_080002.xlsx",
+   "don_tc": 58,
+   "don_garena": 56,
+   "don_imedia": 2
+  },
+  {
+   "ngay": "2026-12-20",
+   "doanh_thu": 5553250,
+   "dt_garena": 5281650,
+   "dt_imedia": 271600,
+   "so_the": 59,
+   "nguon": "bot SHOPEE_B2C_DETAIL_20261220_080003.xlsx",
+   "don_tc": 59,
+   "don_garena": 54,
+   "don_imedia": 5
+  },
+  {
+   "ngay": "2026-12-21",
+   "doanh_thu": 3365900,
+   "dt_garena": 2997300,
+   "dt_imedia": 368600,
+   "so_the": 50,
+   "nguon": "bot SHOPEE_B2C_REPORT_20261221_184502.xlsx",
+   "tam_tinh": true
+  }
+ ],
+ "vg_thang": [
+  {
+   "aov": 54525.757575757576,
+   "doanh_thu": 1799350,
+   "don_an_danh": 0,
+   "don_garena": 33,
+   "don_tat_ca_garena": 182,
+   "don_the_garena": 33,
+   "don_the_scoin": 0,
+   "don_the_vinagame": 0,
+   "don_the_vtc": 0,
+   "dt_anon_hang": 0,
+   "dt_garena": 1799350,
+   "dt_loyal": 9700,
+   "dt_new": 1513200,
+   "dt_potential": 276450,
+   "dt_the_garena": 1799350,
+   "dt_the_scoin": 0,
+   "dt_the_vinagame": 0,
+   "dt_the_vtc": 0,
+   "dt_vip": 0,
+   "gmv_anon": 0,
+   "gmv_khach_moi": 1799350,
+   "gmv_khach_quay_lai": 0,
+   "khach": 23,
+   "khach_moi": 23,
+   "khach_moi_tc": 23,
+   "khach_mua": 23,
+   "khach_quay_lai": 0,
+   "khach_quay_lai_tc": 0,
+   "khach_vip": 0,
+   "menh_gia": 1855000,
+   "quay_lai_thang_sau": 0.13,
+   "thang": "2026-07",
+   "the_ban": 34,
+   "tt_at_risk": 0,
+   "ty_le_tc": 0.1813186813186813,
+   "vip_cooling": 0
+  },
+  {
+   "aov": 97130.4932735426,
+   "doanh_thu": 21660100,
+   "don_an_danh": 0,
+   "don_garena": 223,
+   "don_tat_ca_garena": 1126,
+   "don_the_garena": 223,
+   "don_the_scoin": 0,
+   "don_the_vinagame": 0,
+   "don_the_vtc": 0,
+   "dt_anon_hang": 0,
+   "dt_garena": 21660100,
+   "dt_loyal": 4282550,
+   "dt_new": 7299250,
+   "dt_potential": 6537800,
+   "dt_the_garena": 21660100,
+   "dt_the_scoin": 0,
+   "dt_the_vinagame": 0,
+   "dt_the_vtc": 0,
+   "dt_vip": 3540500,
+   "gmv_anon": 0,
+   "gmv_khach_moi": 19147800,
+   "gmv_khach_quay_lai": 2512300,
+   "khach": 113,
+   "khach_loyal": 11,
+   "khach_moi": 110,
+   "khach_moi_tc": 110,
+   "khach_mua": 113,
+   "khach_potential": 38,
+   "khach_quay_lai": 3,
+   "menh_gia": 22330000,
+   "quay_lai_thang_sau": 0.21,
+   "thang": "2026-08",
+   "the_ban": 363,
+   "tt_active": 19,
+   "tt_at_risk": 13,
+   "tt_cooling": 12,
+   "ty_le_tc": 0.1980461811722913
+  },
+  {
+   "aov": 82245.44950055494,
+   "doanh_thu": 74103150,
+   "don_an_danh": 3,
+   "don_garena": 901,
+   "don_tat_ca_garena": 2424,
+   "don_the_garena": 901,
+   "don_the_scoin": 0,
+   "don_the_vinagame": 0,
+   "don_the_vtc": 0,
+   "dt_anon_hang": 19400,
+   "dt_garena": 74103150,
+   "dt_loyal": 14457850,
+   "dt_new": 30943000,
+   "dt_potential": 23954150,
+   "dt_the_garena": 74103150,
+   "dt_the_scoin": 0,
+   "dt_the_vinagame": 0,
+   "dt_the_vtc": 0,
+   "dt_vip": 4728750,
+   "gmv_anon": 19400,
+   "gmv_khach_moi": 63627150,
+   "gmv_khach_quay_lai": 10456600,
+   "khach": 409,
+   "khach_loyal": 56,
+   "khach_moi": 380,
+   "khach_moi_tc": 380,
+   "khach_mua": 406,
+   "khach_potential": 168,
+   "khach_quay_lai": 26,
+   "khach_quay_lai_tc": 26,
+   "khach_vip": 12,
+   "loyal_cooling": 15,
+   "menh_gia": 76395000,
+   "quay_lai_thang_sau": 0.28,
+   "thang": "2026-09",
+   "the_ban": 934,
+   "tt_active": 130,
+   "tt_at_risk": 37,
+   "tt_cooling": 42,
+   "ty_le_tc": 0.3716996699669967
+  },
+  {
+   "aov": 115407.22817133443,
+   "doanh_thu": 280208750,
+   "don_an_danh": 5,
+   "don_garena": 2428,
+   "don_tat_ca_garena": 5220,
+   "don_the_garena": 2428,
+   "don_the_scoin": 0,
+   "don_the_vinagame": 0,
+   "don_the_vtc": 0,
+   "dt_anon_hang": 29100,
+   "dt_garena": 280208750,
+   "dt_loyal": 58413400,
+   "dt_new": 99871200,
+   "dt_potential": 76867650,
+   "dt_the_garena": 280208750,
+   "dt_the_scoin": 0,
+   "dt_the_vinagame": 0,
+   "dt_the_vtc": 0,
+   "dt_vip": 45027400,
+   "gmv_anon": 29100,
+   "gmv_khach_moi": 220272450,
+   "gmv_khach_quay_lai": 59907200,
+   "khach": 1103,
+   "khach_loyal": 167,
+   "khach_moi": 972,
+   "khach_moi_tc": 972,
+   "khach_mua": 1098,
+   "khach_potential": 441,
+   "khach_quay_lai": 126,
+   "khach_quay_lai_tc": 126,
+   "khach_vip": 48,
+   "loyal_cooling": 101,
+   "menh_gia": 288875000,
+   "quay_lai_thang_sau": 0.27,
+   "thang": "2026-10",
+   "the_ban": 2562,
+   "tt_active": 237,
+   "tt_at_risk": 200,
+   "tt_cooling": 176,
+   "ty_le_tc": 0.46513409961685825,
+   "vip_cooling": 25
+  },
+  {
+   "aov": 138418.55842185128,
+   "doanh_thu": 458135850,
+   "don_an_danh": 7,
+   "don_garena": 3295,
+   "don_imedia": 38,
+   "don_tat_ca_garena": 6292,
+   "don_the_garena": 3295,
+   "don_the_scoin": 1,
+   "don_the_vinagame": 34,
+   "don_the_vtc": 3,
+   "dt_anon_hang": 33950,
+   "dt_garena": 456089150,
+   "dt_imedia": 2046700,
+   "dt_loyal": 123912650,
+   "dt_new": 130416500,
+   "dt_potential": 97334650,
+   "dt_the_garena": 456089150,
+   "dt_the_scoin": 19400,
+   "dt_the_vinagame": 1978800,
+   "dt_the_vtc": 48500,
+   "dt_vip": 106438100,
+   "gmv_anon": 33950,
+   "gmv_khach_moi": 270178950,
+   "gmv_khach_quay_lai": 185876250,
+   "khach": 1403,
+   "khach_loyal": 310,
+   "khach_moi": 1050,
+   "khach_moi_tc": 1061,
+   "khach_mua": 1409,
+   "khach_potential": 582,
+   "khach_quay_lai": 346,
+   "khach_quay_lai_tc": 348,
+   "khach_vip": 120,
+   "loyal_cooling": 241,
+   "menh_gia": 470195000,
+   "quay_lai_thang_sau": 0.13,
+   "thang": "2026-11",
+   "the_ban": 3487,
+   "tt_active": 317,
+   "tt_at_risk": 554,
+   "tt_cooling": 235,
+   "ty_le_tc": 0.5236808645899556,
+   "vip_cooling": 81
+  },
+  {
+   "thang": "2026-12",
+   "dt_garena": 300030700,
+   "don_garena": 2128,
+   "the_ban": 1226,
+   "khach": 655,
+   "don_tat_ca_garena": 720,
+   "ty_le_tc": 0.5638888888888889,
+   "aov": 140991.87030075188,
+   "gmv_khach_moi": 69442900,
+   "gmv_khach_quay_lai": 93100000,
+   "gmv_anon": 0,
+   "khach_moi": 368,
+   "khach_quay_lai": 287,
+   "dt_imedia": 592563300,
+   "don_imedia": 183,
+   "doanh_thu": 892594000,
+   "den_ngay": "2026-12-21",
+   "chia_khach_den": "2026-12-08",
+   "dt_the_garena": 300030700,
+   "dt_the_vinagame": 519066400,
+   "dt_the_vtc": 64475900,
+   "dt_the_scoin": 9700,
+   "don_the_garena": 2128,
+   "don_the_vinagame": 147,
+   "don_the_vtc": 27,
+   "don_the_scoin": 1,
+   "khach_mua": 551,
+   "khach_moi_tc": 278,
+   "khach_quay_lai_tc": 273,
+   "don_an_danh": 10,
+   "dt_vip": 112088350,
+   "khach_vip": 93,
+   "dt_loyal": 35046100,
+   "khach_loyal": 132,
+   "dt_potential": 29861450,
+   "khach_potential": 178,
+   "dt_new": 57438550,
+   "tt_active": 416,
+   "tt_cooling": 218,
+   "tt_at_risk": 595,
+   "vip_cooling": 69,
+   "loyal_cooling": 250,
+   "dt_anon_hang": 1328900
+  }
+ ],
+ "vg_the": [
+  {
+   "doanh_thu": 7275000,
+   "don_tc": 12,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 500.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 4074000,
+   "don_tc": 21,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 200.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 2619000,
+   "don_tc": 27,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 100.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 1115500,
+   "don_tc": 23,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 50.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 213400,
+   "don_tc": 11,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 20.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 97000,
+   "don_tc": 10,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 10.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 87300,
+   "don_tc": 18,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 5.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 970000,
+   "don_tc": 1,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "ZingCard 1.000.000",
+   "nha_phat_hanh": "VINAGAME"
+  },
+  {
+   "doanh_thu": 194000,
+   "don_tc": 1,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "ZingCard 200.000",
+   "nha_phat_hanh": "VINAGAME"
+  },
+  {
+   "doanh_thu": 97000,
+   "don_tc": 2,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "ZingCard 50.000",
+   "nha_phat_hanh": "VINAGAME"
+  },
+  {
+   "doanh_thu": 9700000,
+   "don_tc": 1,
+   "ky": "2026-12-06",
+   "loai_ky": "ngay",
+   "loai_the": "Thẻ VTC (chưa rõ mệnh giá)",
+   "nha_phat_hanh": "VTC"
+  },
+  {
+   "doanh_thu": 33950,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 5.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 29100,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 10.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 58200,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 20.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 388000,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 50.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 582000,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 100.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 1940000,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 200.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 4365000,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena 500.000",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 19400,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "ZingCard 20.000",
+   "nha_phat_hanh": "VINAGAME"
+  },
+  {
+   "doanh_thu": 97000,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "ZingCard 50.000",
+   "nha_phat_hanh": "VINAGAME"
+  },
+  {
+   "doanh_thu": 9700000,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "ZingCard 1.000.000",
+   "nha_phat_hanh": "VINAGAME"
+  },
+  {
+   "doanh_thu": 9869750,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Garena (chưa tách mệnh giá)",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 9700000,
+   "don_tc": 1,
+   "ky": "2026-12-07",
+   "loai_ky": "ngay",
+   "loai_the": "Thẻ VTC (chưa rõ mệnh giá)",
+   "nha_phat_hanh": "VTC"
+  },
+  {
+   "doanh_thu": 12653650,
+   "ky": "2026-12-08",
+   "loai_ky": "ngay",
+   "loai_the": "Garena (chưa tách mệnh giá)",
+   "nha_phat_hanh": "GARENA"
+  },
+  {
+   "doanh_thu": 16781000,
+   "ky": "2026-12-08",
+   "loai_ky": "ngay",
+   "loai_the": "Thẻ VTC (chưa rõ mệnh giá)",
+   "nha_phat_hanh": "VTC"
+  },
+  {
+   "doanh_thu": 9816400,
+   "ky": "2026-12-08",
+   "loai_ky": "ngay",
+   "loai_the": "ZingCard (chưa rõ mệnh giá)",
+   "nha_phat_hanh": "VINAGAME"
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 29100000,
+   "so_the": 30,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 3298000,
+   "so_the": 17,
+   "don_tc": 13
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 2910000,
+   "so_the": 6,
+   "don_tc": 5
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 1067000,
+   "so_the": 11,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 679000,
+   "so_the": 14,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 252200,
+   "so_the": 13,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 97000,
+   "so_the": 10,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 97000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 77600,
+   "so_the": 16,
+   "don_tc": 16
+  },
+  {
+   "ky": "2026-12-09",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 112520000,
+   "so_the": 116,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 1.000.000",
+   "doanh_thu": 16490000,
+   "so_the": 17,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 6402000,
+   "so_the": 33,
+   "don_tc": 31
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 4171000,
+   "so_the": 43,
+   "don_tc": 37
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 2425000,
+   "so_the": 5,
+   "don_tc": 4
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 1115500,
+   "so_the": 23,
+   "don_tc": 23
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 200.000",
+   "doanh_thu": 194000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 135800,
+   "so_the": 7,
+   "don_tc": 7
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 77600,
+   "so_the": 16,
+   "don_tc": 16
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 67900,
+   "so_the": 7,
+   "don_tc": 7
+  },
+  {
+   "ky": "2026-12-10",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 29100000,
+   "so_the": 30,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 1.000.000",
+   "doanh_thu": 9700000,
+   "so_the": 10,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "1.000.000 vnđ",
+   "doanh_thu": 8730000,
+   "so_the": 9,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 7275000,
+   "so_the": 15,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 4656000,
+   "so_the": 24,
+   "don_tc": 23
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 2522000,
+   "so_the": 26,
+   "don_tc": 24
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 970000,
+   "so_the": 20,
+   "don_tc": 18
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 200.000",
+   "doanh_thu": 776000,
+   "so_the": 4,
+   "don_tc": 4
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 500.000",
+   "doanh_thu": 485000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 232800,
+   "so_the": 12,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 194000,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "100.000 vnđ",
+   "doanh_thu": 194000,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 58200,
+   "so_the": 12,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "50.000 vnđ",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-11",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 38800,
+   "so_the": 4,
+   "don_tc": 4
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 9700000,
+   "so_the": 10,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 7275000,
+   "so_the": 15,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 2910000,
+   "so_the": 15,
+   "don_tc": 15
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 1455000,
+   "so_the": 15,
+   "don_tc": 13
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 970000,
+   "so_the": 20,
+   "don_tc": 20
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 329800,
+   "so_the": 17,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 194000,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 121250,
+   "so_the": 25,
+   "don_tc": 17
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 87300,
+   "so_the": 9,
+   "don_tc": 9
+  },
+  {
+   "ky": "2026-12-12",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 20.000",
+   "doanh_thu": 19400,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 3880000,
+   "so_the": 8,
+   "don_tc": 4
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 1358000,
+   "so_the": 7,
+   "don_tc": 7
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 1067000,
+   "so_the": 11,
+   "don_tc": 8
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 970000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 727500,
+   "so_the": 15,
+   "don_tc": 15
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 174600,
+   "so_the": 9,
+   "don_tc": 9
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 77600,
+   "so_the": 16,
+   "don_tc": 15
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 77600,
+   "so_the": 8,
+   "don_tc": 8
+  },
+  {
+   "ky": "2026-12-13",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 1746000,
+   "so_the": 9,
+   "don_tc": 9
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 1455000,
+   "so_the": 3,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 1067000,
+   "so_the": 11,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 873000,
+   "so_the": 18,
+   "don_tc": 16
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 291000,
+   "so_the": 6,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 135800,
+   "so_the": 7,
+   "don_tc": 7
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 58200,
+   "so_the": 12,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 20.000",
+   "doanh_thu": 38800,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 29100,
+   "so_the": 3,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-14",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 10.000",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 97000000,
+   "so_the": 100,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 2522000,
+   "so_the": 13,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 1940000,
+   "so_the": 4,
+   "don_tc": 4
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 970000,
+   "so_the": 10,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 485000,
+   "so_the": 10,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 500.000",
+   "doanh_thu": 485000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 116400,
+   "so_the": 6,
+   "don_tc": 6
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 48500,
+   "so_the": 10,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 29100,
+   "so_the": 3,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 10.000",
+   "doanh_thu": 19400,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-15",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 10.000",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 102820000,
+   "so_the": 106,
+   "don_tc": 13
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 5820000,
+   "so_the": 12,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 2522000,
+   "so_the": 13,
+   "don_tc": 13
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 1164000,
+   "so_the": 12,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 582000,
+   "so_the": 12,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 500.000",
+   "doanh_thu": 485000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 194000,
+   "so_the": 10,
+   "don_tc": 9
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 200.000",
+   "doanh_thu": 194000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 97000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 77600,
+   "so_the": 8,
+   "don_tc": 8
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 10.000",
+   "doanh_thu": 58200,
+   "so_the": 6,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-16",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 43650,
+   "so_the": 9,
+   "don_tc": 9
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 8730000,
+   "so_the": 18,
+   "don_tc": 13
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 7760000,
+   "so_the": 8,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 4462000,
+   "so_the": 23,
+   "don_tc": 23
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 500.000",
+   "doanh_thu": 2425000,
+   "so_the": 5,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 1746000,
+   "so_the": 18,
+   "don_tc": 17
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 582000,
+   "so_the": 6,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 485000,
+   "so_the": 10,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 116400,
+   "so_the": 6,
+   "don_tc": 6
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 48500,
+   "so_the": 5,
+   "don_tc": 5
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 20.000",
+   "doanh_thu": 38800,
+   "so_the": 2,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 20.000",
+   "doanh_thu": 19400,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "Funcard 10.000",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "Gosu 10.000",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "KUL 10.000",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "SCOIN",
+   "loai_the": "Scoin 10.000",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "Soha 10K",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-17",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 4850,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 17945000,
+   "so_the": 37,
+   "don_tc": 8
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 4462000,
+   "so_the": 23,
+   "don_tc": 18
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 2425000,
+   "so_the": 25,
+   "don_tc": 25
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 1503500,
+   "so_the": 31,
+   "don_tc": 31
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 970000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 485000,
+   "so_the": 25,
+   "don_tc": 25
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 291000,
+   "so_the": 3,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 100.000",
+   "doanh_thu": 194000,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 200.000",
+   "doanh_thu": 194000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 97000,
+   "so_the": 20,
+   "don_tc": 20
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 67900,
+   "so_the": 7,
+   "don_tc": 7
+  },
+  {
+   "ky": "2026-12-18",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 10.000",
+   "doanh_thu": 19400,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 2134000,
+   "so_the": 11,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 1940000,
+   "so_the": 4,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 776000,
+   "so_the": 8,
+   "don_tc": 6
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 533500,
+   "so_the": 11,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 232800,
+   "so_the": 12,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 97000,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 67900,
+   "so_the": 7,
+   "don_tc": 7
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 29100,
+   "so_the": 6,
+   "don_tc": 6
+  },
+  {
+   "ky": "2026-12-19",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 20.000",
+   "doanh_thu": 19400,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 2134000,
+   "so_the": 11,
+   "don_tc": 11
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 1455000,
+   "so_the": 3,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 873000,
+   "so_the": 9,
+   "don_tc": 9
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 630500,
+   "so_the": 13,
+   "don_tc": 13
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 194000,
+   "so_the": 2,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 97000,
+   "so_the": 5,
+   "don_tc": 5
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 58200,
+   "so_the": 6,
+   "don_tc": 6
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 48500,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 33950,
+   "so_the": 7,
+   "don_tc": 7
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 20.000",
+   "doanh_thu": 19400,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-20",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 10.000",
+   "doanh_thu": 9700,
+   "so_the": 1,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 970000,
+   "so_the": 2,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 776000,
+   "so_the": 4,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 679000,
+   "so_the": 7,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 339500,
+   "so_the": 7,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 291000,
+   "so_the": 6,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 135800,
+   "so_the": 7,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 20.000",
+   "doanh_thu": 77600,
+   "so_the": 4,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 67900,
+   "so_the": 7,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12-21",
+   "loai_ky": "ngay",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 29100,
+   "so_the": 6,
+   "tam_tinh": true
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 500.000",
+   "doanh_thu": 143560000,
+   "don_tc": 191
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 200.000",
+   "doanh_thu": 70228000,
+   "don_tc": 328
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 100.000",
+   "doanh_thu": 37345000,
+   "don_tc": 352
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 50.000",
+   "doanh_thu": 18042000,
+   "don_tc": 348
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 20.000",
+   "doanh_thu": 4966400,
+   "don_tc": 234
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 10.000",
+   "doanh_thu": 1813900,
+   "don_tc": 174
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena 5.000",
+   "doanh_thu": 1552000,
+   "don_tc": 295
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 1.000.000",
+   "doanh_thu": 497610000,
+   "don_tc": 57
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 500.000",
+   "doanh_thu": 5335000,
+   "don_tc": 6
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 100.000",
+   "doanh_thu": 2328000,
+   "don_tc": 20
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 200.000",
+   "doanh_thu": 1940000,
+   "don_tc": 10
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 50.000",
+   "doanh_thu": 1552000,
+   "don_tc": 21
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 20.000",
+   "doanh_thu": 329800,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard 10.000",
+   "doanh_thu": 155200,
+   "don_tc": 12
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 500.000",
+   "doanh_thu": 970000,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 200.000",
+   "doanh_thu": 388000,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 300.000",
+   "doanh_thu": 291000,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 100.000",
+   "doanh_thu": 388000,
+   "don_tc": 4
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 20.000",
+   "doanh_thu": 58200,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Thẻ VTC (chưa rõ mệnh giá)",
+   "doanh_thu": 36181000,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "GARENA",
+   "loai_the": "Garena (chưa tách mệnh giá)",
+   "doanh_thu": 22523400
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VINAGAME",
+   "loai_the": "ZingCard (chưa rõ mệnh giá)",
+   "doanh_thu": 9816400
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 1.000.000",
+   "doanh_thu": 26190000,
+   "don_tc": 3
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "1.000.000 vnđ",
+   "doanh_thu": 8730000,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "100.000 vnđ",
+   "doanh_thu": 194000,
+   "don_tc": 2
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "50.000 vnđ",
+   "doanh_thu": 48500,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "VTC",
+   "loai_the": "Vcoin 10.000",
+   "doanh_thu": 9700,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "Funcard 10.000",
+   "doanh_thu": 9700,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "Gosu 10.000",
+   "doanh_thu": 9700,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "KUL 10.000",
+   "doanh_thu": 9700,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "SCOIN",
+   "loai_the": "Scoin 10.000",
+   "doanh_thu": 9700,
+   "don_tc": 1
+  },
+  {
+   "ky": "2026-12",
+   "loai_ky": "thang",
+   "nha_phat_hanh": "IMEDIA_KHAC",
+   "loai_the": "Soha 10K",
+   "doanh_thu": 9700,
+   "don_tc": 1
+  }
+ ]
+}

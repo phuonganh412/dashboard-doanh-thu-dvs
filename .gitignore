@@ -1,0 +1,19 @@
+# Bí mật: không đưa lên git
+.vercel_credentials
+.vercel/
+bot/config.json
+bot/telegram.session*
+bot/state.json*
+bot/inbox/
+bot/bot.log
+bot/.lock
+bot/.venv/
+*.tmp
+
+# File tạm / gói cũ / tài liệu Word
+*.bak
+*.zip
+~$*
+*.docx
+.DS_Store
+__pycache__/
